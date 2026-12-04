@@ -1,0 +1,787 @@
+{
+ "meta": {
+  "script": "analysis/reanalysis_2026_12/b1_fairness.py",
+  "description": "ADR-008 fairness audit with B1 predictions next to a LightGBM control.",
+  "generated_utc": "2026-12-02T21:48:33Z",
+  "git_sha": "fc758d3577c30725dac6ee3a676b9a7aeed2eebb",
+  "dirty": true,
+  "modified_tracked": [
+   "docs/REVIEW.md"
+  ],
+  "python": "3.11.18",
+  "packages": {
+   "lightgbm": "4.7.0",
+   "pandas": "3.0.5",
+   "duckdb": "1.5.5",
+   "numpy": "2.4.6",
+   "h3": "4.5.0",
+   "scikit-learn": "1.9.0"
+  },
+  "seed": 42,
+  "inputs": [
+   "reports/models/fairness/lgbm_total_predictions.parquet",
+   "data/warehouse.duckdb (read-only)",
+   "data/external (ACS and tract geometries, as in the ADR-008 audit)"
+  ]
+ },
+ "results": {
+  "primary_k_percent": "5.0",
+  "excess_ratio_q4_k5": {
+   "lgbm_control": 3.903937909546282,
+   "b1": 4.118205149183386
+  },
+  "by_k_and_bin": {
+   "1.0": {
+    "q0": {
+     "excess_ratio": {
+      "lgbm_control": 0.0035754792034102885,
+      "b1": 0.0
+     },
+     "disparate_impact_ratio": {
+      "lgbm_control": 0.00039284545288895015,
+      "b1": 0.0
+     },
+     "false_positive_rate": {
+      "lgbm_control": 0.19806651662324765,
+      "b1": NaN
+     },
+     "selection_rate": {
+      "lgbm_control": 3.9284545288895014e-06,
+      "b1": 0.0
+     }
+    },
+    "q1": {
+     "excess_ratio": {
+      "lgbm_control": 0.4767592111331481,
+      "b1": 0.16349092330110002
+     },
+     "disparate_impact_ratio": {
+      "lgbm_control": 0.16922268113552535,
+      "b1": 0.05803007416800193
+     },
+     "false_positive_rate": {
+      "lgbm_control": 0.08209778078375789,
+      "b1": 0.10902819103162421
+     },
+     "selection_rate": {
+      "lgbm_control": 0.0016922268113552536,
+      "b1": 0.0005803007416800193
+     }
+    },
+    "q2": {
+     "excess_ratio": {
+      "lgbm_control": 0.07750431408121387,
+      "b1": 0.0635499921157578
+     },
+     "disparate_impact_ratio": {
+      "lgbm_control": 0.04994060279718165,
+      "b1": 0.04094900976339792
+     },
+     "false_positive_rate": {
+      "lgbm_control": 0.13238785608544956,
+      "b1": 0.09589041095890413
+     },
+     "selection_rate": {
+      "lgbm_control": 0.0004994060279718165,
+      "b1": 0.00040949009763397923
+     }
+    },
+    "q3": {
+     "excess_ratio": {
+      "lgbm_control": 0.23924453480895483,
+      "b1": 0.1045643944224079
+     },
+     "disparate_impact_ratio": {
+      "lgbm_control": 0.2698664791423764,
+      "b1": 0.11794804420073113
+     },
+     "false_positive_rate": {
+      "lgbm_control": 0.05863597355297371,
+      "b1": 0.06674312431431888
+     },
+     "selection_rate": {
+      "lgbm_control": 0.002698664791423764,
+      "b1": 0.0011794804420073113
+     }
+    },
+    "q4": {
+     "excess_ratio": {
+      "lgbm_control": 4.223619882214499,
+      "b1": 4.439730511142172
+     },
+     "disparate_impact_ratio": {
+      "lgbm_control": 11.663457540273958,
+      "b1": 12.260243523575616
+     },
+     "false_positive_rate": {
+      "lgbm_control": 0.046485212144584266,
+      "b1": 0.052573589261584834
+     },
+     "selection_rate": {
+      "lgbm_control": 0.11663457540273958,
+      "b1": 0.12260243523575616
+     }
+    }
+   },
+   "5.0": {
+    "q0": {
+     "excess_ratio": {
+      "lgbm_control": 0.07369324253672789,
+      "b1": 0.0
+     },
+     "disparate_impact_ratio": {
+      "lgbm_control": 0.00809683222645613,
+      "b1": 0.0
+     },
+     "false_positive_rate": {
+      "lgbm_control": 0.19341449626551516,
+      "b1": NaN
+     },
+     "selection_rate": {
+      "lgbm_control": 0.0004048416113228065,
+      "b1": 0.0
+     }
+    },
+    "q1": {
+     "excess_ratio": {
+      "lgbm_control": 0.24479200107912197,
+      "b1": 0.20064133645306106
+     },
+     "disparate_impact_ratio": {
+      "lgbm_control": 0.08688737999352579,
+      "b1": 0.07121637948117102
+     },
+     "false_positive_rate": {
+      "lgbm_control": 0.1185119339620823,
+      "b1": 0.09963357073385024
+     },
+     "selection_rate": {
+      "lgbm_control": 0.00434436899967629,
+      "b1": 0.0035608189740585507
+     }
+    },
+    "q2": {
+     "excess_ratio": {
+      "lgbm_control": 0.1901754574344954,
+      "b1": 0.07230012345991879
+     },
+     "disparate_impact_ratio": {
+      "lgbm_control": 0.12254126875513549,
+      "b1": 0.046587235700395586
+     },
+     "false_positive_rate": {
+      "lgbm_control": 0.22228198252999887,
+      "b1": 0.21028833781328918
+     },
+     "selection_rate": {
+      "lgbm_control": 0.006127063437756775,
+      "b1": 0.0023293617850197795
+     }
+    },
+    "q3": {
+     "excess_ratio": {
+      "lgbm_control": 0.7819598364893015,
+      "b1": 0.5826071648168034
+     },
+     "disparate_impact_ratio": {
+      "lgbm_control": 0.8820462631366973,
+      "b1": 0.6571775794911408
+     },
+     "false_positive_rate": {
+      "lgbm_control": 0.22663181462907683,
+      "b1": 0.254227583657416
+     },
+     "selection_rate": {
+      "lgbm_control": 0.04410231315683487,
+      "b1": 0.03285887897455704
+     }
+    },
+    "q4": {
+     "excess_ratio": {
+      "lgbm_control": 3.903937909546282,
+      "b1": 4.118205149183386
+     },
+     "disparate_impact_ratio": {
+      "lgbm_control": 10.780660977470626,
+      "b1": 11.372356471258472
+     },
+     "false_positive_rate": {
+      "lgbm_control": 0.19369714489036355,
+      "b1": 0.20325471486441266
+     },
+     "selection_rate": {
+      "lgbm_control": 0.5390330488735313,
+      "b1": 0.5686178235629237
+     }
+    }
+   },
+   "10.0": {
+    "q0": {
+     "excess_ratio": {
+      "lgbm_control": 0.061949096637798316,
+      "b1": 0.04464466041001797
+     },
+     "disparate_impact_ratio": {
+      "lgbm_control": 0.006806478108312073,
+      "b1": 0.004905203146229668
+     },
+     "false_positive_rate": {
+      "lgbm_control": 0.25492980408977983,
+      "b1": 0.34783826453106864
+     },
+     "selection_rate": {
+      "lgbm_control": 0.0006806478108312073,
+      "b1": 0.0004905203146229668
+     }
+    },
+    "q1": {
+     "excess_ratio": {
+      "lgbm_control": 0.1980349437595151,
+      "b1": 0.16822262560328946
+     },
+     "disparate_impact_ratio": {
+      "lgbm_control": 0.07029125679996348,
+      "b1": 0.059709562117502744
+     },
+     "false_positive_rate": {
+      "lgbm_control": 0.2183873582328677,
+      "b1": 0.21022380017290485
+     },
+     "selection_rate": {
+      "lgbm_control": 0.007029125679996349,
+      "b1": 0.005970956211750275
+     }
+    },
+    "q2": {
+     "excess_ratio": {
+      "lgbm_control": 0.4594430638728664,
+      "b1": 0.3032098751510221
+     },
+     "disparate_impact_ratio": {
+      "lgbm_control": 0.2960462760402203,
+      "b1": 0.19537601382076603
+     },
+     "false_positive_rate": {
+      "lgbm_control": 0.33850577034283524,
+      "b1": 0.368337621289333
+     },
+     "selection_rate": {
+      "lgbm_control": 0.02960462760402203,
+      "b1": 0.019537601382076605
+     }
+    },
+    "q3": {
+     "excess_ratio": {
+      "lgbm_control": 1.9936240137086814,
+      "b1": 1.985834974629174
+     },
+     "disparate_impact_ratio": {
+      "lgbm_control": 2.2487965869016664,
+      "b1": 2.2400105949709936
+     },
+     "false_positive_rate": {
+      "lgbm_control": 0.35488081867257115,
+      "b1": 0.3665690401152646
+     },
+     "selection_rate": {
+      "lgbm_control": 0.22487965869016666,
+      "b1": 0.22400105949709936
+     }
+    },
+    "q4": {
+     "excess_ratio": {
+      "lgbm_control": 3.038739782017041,
+      "b1": 3.1364055984242962
+     },
+     "disparate_impact_ratio": {
+      "lgbm_control": 8.391430434529132,
+      "b1": 8.661132996447408
+     },
+     "false_positive_rate": {
+      "lgbm_control": 0.2584677054059407,
+      "b1": 0.2645541812969878
+     },
+     "selection_rate": {
+      "lgbm_control": 0.8391430434529132,
+      "b1": 0.8661132996447409
+     }
+    }
+   },
+   "20.0": {
+    "q0": {
+     "excess_ratio": {
+      "lgbm_control": 0.14585911119146314,
+      "b1": 0.1441117140319926
+     },
+     "disparate_impact_ratio": {
+      "lgbm_control": 0.016025848658086813,
+      "b1": 0.015833858440989668
+     },
+     "false_positive_rate": {
+      "lgbm_control": 0.47924315197717954,
+      "b1": 0.47819591828941743
+     },
+     "selection_rate": {
+      "lgbm_control": 0.0032051697316173625,
+      "b1": 0.0031667716881979336
+     }
+    },
+    "q1": {
+     "excess_ratio": {
+      "lgbm_control": 0.3898489622395481,
+      "b1": 0.3725010031161836
+     },
+     "disparate_impact_ratio": {
+      "lgbm_control": 0.1383744353282232,
+      "b1": 0.13221688643030505
+     },
+     "false_positive_rate": {
+      "lgbm_control": 0.4559158200274242,
+      "b1": 0.457848248205914
+     },
+     "selection_rate": {
+      "lgbm_control": 0.02767488706564464,
+      "b1": 0.02644337728606101
+     }
+    },
+    "q2": {
+     "excess_ratio": {
+      "lgbm_control": 1.4432187565101564,
+      "b1": 1.4138472964431035
+     },
+     "disparate_impact_ratio": {
+      "lgbm_control": 0.9299510036665987,
+      "b1": 0.9110252388473018
+     },
+     "false_positive_rate": {
+      "lgbm_control": 0.49839900082632416,
+      "b1": 0.5056811173591617
+     },
+     "selection_rate": {
+      "lgbm_control": 0.18599020073331973,
+      "b1": 0.18220504776946037
+     }
+    },
+    "q3": {
+     "excess_ratio": {
+      "lgbm_control": 3.1370466292639603,
+      "b1": 3.1665878518490786
+     },
+     "disparate_impact_ratio": {
+      "lgbm_control": 3.5385708159266898,
+      "b1": 3.5718931475526694
+     },
+     "false_positive_rate": {
+      "lgbm_control": 0.4625761915910561,
+      "b1": 0.46600733823124535
+     },
+     "selection_rate": {
+      "lgbm_control": 0.707714163185338,
+      "b1": 0.7143786295105339
+     }
+    },
+    "q4": {
+     "excess_ratio": {
+      "lgbm_control": 1.7479578338241322,
+      "b1": 1.7514677413726216
+     },
+     "disparate_impact_ratio": {
+      "lgbm_control": 4.8269570997254885,
+      "b1": 4.836649652276082
+     },
+     "false_positive_rate": {
+      "lgbm_control": 0.28926595451223797,
+      "b1": 0.29019560850146414
+     },
+     "selection_rate": {
+      "lgbm_control": 0.9653914199450977,
+      "b1": 0.9673299304552164
+     }
+    }
+   }
+  },
+  "top5pct_overlap_b1_vs_lgbm_mean_over_folds": 0.8788759793878801,
+  "metrics_by_k_percent": {
+   "b1": {
+    "1.0": {
+     "q0": {
+      "n_rows_weighted": 211063.66156074894,
+      "n_flagged_weighted": 0.0,
+      "selection_rate": 0.0,
+      "historical_crime_rate": 0.06800298772683298,
+      "disparate_impact_ratio": 0.0,
+      "excess_ratio": 0.0,
+      "false_positive_rate": NaN
+     },
+     "q1": {
+      "n_rows_weighted": 132793.73471213272,
+      "n_flagged_weighted": 77.06030274391034,
+      "selection_rate": 0.0005803007416800193,
+      "historical_crime_rate": 0.21968479478992226,
+      "disparate_impact_ratio": 0.05803007416800193,
+      "excess_ratio": 0.16349092330110002,
+      "false_positive_rate": 0.10902819103162421
+     },
+     "q2": {
+      "n_rows_weighted": 91057.59467708768,
+      "n_flagged_weighted": 37.28718333463594,
+      "selection_rate": 0.00040949009763397923,
+      "historical_crime_rate": 0.39881218842853833,
+      "disparate_impact_ratio": 0.04094900976339792,
+      "excess_ratio": 0.0635499921157578,
+      "false_positive_rate": 0.09589041095890413
+     },
+     "q3": {
+      "n_rows_weighted": 65021.074710318164,
+      "n_flagged_weighted": 76.69108593911648,
+      "selection_rate": 0.0011794804420073113,
+      "historical_crime_rate": 0.6981479014257848,
+      "disparate_impact_ratio": 0.11794804420073113,
+      "excess_ratio": 0.1045643944224079,
+      "false_positive_rate": 0.06674312431431888
+     },
+     "q4": {
+      "n_rows_weighted": 42804.707899080866,
+      "n_flagged_weighted": 5247.961427982522,
+      "selection_rate": 0.12260243523575616,
+      "historical_crime_rate": 1.7091611271418383,
+      "disparate_impact_ratio": 12.260243523575616,
+      "excess_ratio": 4.439730511142172,
+      "false_positive_rate": 0.052573589261584834
+     }
+    },
+    "5.0": {
+     "q0": {
+      "n_rows_weighted": 211063.66156074894,
+      "n_flagged_weighted": 0.0,
+      "selection_rate": 0.0,
+      "historical_crime_rate": 0.06800298772683298,
+      "disparate_impact_ratio": 0.0,
+      "excess_ratio": 0.0,
+      "false_positive_rate": NaN
+     },
+     "q1": {
+      "n_rows_weighted": 132793.73471213272,
+      "n_flagged_weighted": 472.8544501990598,
+      "selection_rate": 0.0035608189740585507,
+      "historical_crime_rate": 0.21968479478992226,
+      "disparate_impact_ratio": 0.07121637948117102,
+      "excess_ratio": 0.20064133645306106,
+      "false_positive_rate": 0.09963357073385024
+     },
+     "q2": {
+      "n_rows_weighted": 91057.59467708768,
+      "n_flagged_weighted": 212.10608127662852,
+      "selection_rate": 0.0023293617850197795,
+      "historical_crime_rate": 0.39881218842853833,
+      "disparate_impact_ratio": 0.046587235700395586,
+      "excess_ratio": 0.07230012345991879,
+      "false_positive_rate": 0.21028833781328918
+     },
+     "q3": {
+      "n_rows_weighted": 65021.074710318164,
+      "n_flagged_weighted": 2136.519624701976,
+      "selection_rate": 0.03285887897455704,
+      "historical_crime_rate": 0.6981479014257848,
+      "disparate_impact_ratio": 0.6571775794911408,
+      "excess_ratio": 0.5826071648168034,
+      "false_positive_rate": 0.254227583657416
+     },
+     "q4": {
+      "n_rows_weighted": 42804.707899080866,
+      "n_flagged_weighted": 24339.519843822047,
+      "selection_rate": 0.5686178235629237,
+      "historical_crime_rate": 1.7091611271418383,
+      "disparate_impact_ratio": 11.372356471258472,
+      "excess_ratio": 4.118205149183386,
+      "false_positive_rate": 0.20325471486441266
+     }
+    },
+    "10.0": {
+     "q0": {
+      "n_rows_weighted": 211063.66156074894,
+      "n_flagged_weighted": 103.53101367425396,
+      "selection_rate": 0.0004905203146229668,
+      "historical_crime_rate": 0.06800298772683298,
+      "disparate_impact_ratio": 0.004905203146229668,
+      "excess_ratio": 0.04464466041001797,
+      "false_positive_rate": 0.34783826453106864
+     },
+     "q1": {
+      "n_rows_weighted": 132793.73471213272,
+      "n_flagged_weighted": 792.9055751609269,
+      "selection_rate": 0.005970956211750275,
+      "historical_crime_rate": 0.21968479478992226,
+      "disparate_impact_ratio": 0.059709562117502744,
+      "excess_ratio": 0.16822262560328946,
+      "false_positive_rate": 0.21022380017290485
+     },
+     "q2": {
+      "n_rows_weighted": 91057.59467708768,
+      "n_flagged_weighted": 1779.0469876116395,
+      "selection_rate": 0.019537601382076605,
+      "historical_crime_rate": 0.39881218842853833,
+      "disparate_impact_ratio": 0.19537601382076603,
+      "excess_ratio": 0.3032098751510221,
+      "false_positive_rate": 0.368337621289333
+     },
+     "q3": {
+      "n_rows_weighted": 65021.074710318164,
+      "n_flagged_weighted": 14564.789624751322,
+      "selection_rate": 0.22400105949709936,
+      "historical_crime_rate": 0.6981479014257848,
+      "disparate_impact_ratio": 2.2400105949709936,
+      "excess_ratio": 1.985834974629174,
+      "false_positive_rate": 0.3665690401152646
+     },
+     "q4": {
+      "n_rows_weighted": 42804.707899080866,
+      "n_flagged_weighted": 37073.726798802236,
+      "selection_rate": 0.8661132996447409,
+      "historical_crime_rate": 1.7091611271418383,
+      "disparate_impact_ratio": 8.661132996447408,
+      "excess_ratio": 3.1364055984242962,
+      "false_positive_rate": 0.2645541812969878
+     }
+    },
+    "20.0": {
+     "q0": {
+      "n_rows_weighted": 211063.66156074894,
+      "n_flagged_weighted": 668.3904278379703,
+      "selection_rate": 0.0031667716881979336,
+      "historical_crime_rate": 0.06800298772683298,
+      "disparate_impact_ratio": 0.015833858440989668,
+      "excess_ratio": 0.1441117140319926,
+      "false_positive_rate": 0.47819591828941743
+     },
+     "q1": {
+      "n_rows_weighted": 132793.73471213272,
+      "n_flagged_weighted": 3511.5148282180216,
+      "selection_rate": 0.02644337728606101,
+      "historical_crime_rate": 0.21968479478992226,
+      "disparate_impact_ratio": 0.13221688643030505,
+      "excess_ratio": 0.3725010031161836,
+      "false_positive_rate": 0.457848248205914
+     },
+     "q2": {
+      "n_rows_weighted": 91057.59467708768,
+      "n_flagged_weighted": 16591.15338791092,
+      "selection_rate": 0.18220504776946037,
+      "historical_crime_rate": 0.39881218842853833,
+      "disparate_impact_ratio": 0.9110252388473018,
+      "excess_ratio": 1.4138472964431035,
+      "false_positive_rate": 0.5056811173591617
+     },
+     "q3": {
+      "n_rows_weighted": 65021.074710318164,
+      "n_flagged_weighted": 46449.66624085912,
+      "selection_rate": 0.7143786295105339,
+      "historical_crime_rate": 0.6981479014257848,
+      "disparate_impact_ratio": 3.5718931475526694,
+      "excess_ratio": 3.1665878518490786,
+      "false_positive_rate": 0.46600733823124535
+     },
+     "q4": {
+      "n_rows_weighted": 42804.707899080866,
+      "n_flagged_weighted": 41406.27511517375,
+      "selection_rate": 0.9673299304552164,
+      "historical_crime_rate": 1.7091611271418383,
+      "disparate_impact_ratio": 4.836649652276082,
+      "excess_ratio": 1.7514677413726216,
+      "false_positive_rate": 0.29019560850146414
+     }
+    }
+   },
+   "lgbm_control": {
+    "1.0": {
+     "q0": {
+      "n_rows_weighted": 211063.6615607489,
+      "n_flagged_weighted": 0.8291539971423251,
+      "selection_rate": 3.9284545288895014e-06,
+      "historical_crime_rate": 0.06800298772683298,
+      "disparate_impact_ratio": 0.00039284545288895015,
+      "excess_ratio": 0.0035754792034102885,
+      "false_positive_rate": 0.19806651662324765
+     },
+     "q1": {
+      "n_rows_weighted": 132793.73471213272,
+      "n_flagged_weighted": 224.71711825986782,
+      "selection_rate": 0.0016922268113552536,
+      "historical_crime_rate": 0.21968479478992226,
+      "disparate_impact_ratio": 0.16922268113552535,
+      "excess_ratio": 0.4767592111331481,
+      "false_positive_rate": 0.08209778078375789
+     },
+     "q2": {
+      "n_rows_weighted": 91057.59467708769,
+      "n_flagged_weighted": 45.47471167435198,
+      "selection_rate": 0.0004994060279718165,
+      "historical_crime_rate": 0.39881218842853833,
+      "disparate_impact_ratio": 0.04994060279718165,
+      "excess_ratio": 0.07750431408121387,
+      "false_positive_rate": 0.13238785608544956
+     },
+     "q3": {
+      "n_rows_weighted": 65021.07471031817,
+      "n_flagged_weighted": 175.47008502126977,
+      "selection_rate": 0.002698664791423764,
+      "historical_crime_rate": 0.6981479014257848,
+      "disparate_impact_ratio": 0.2698664791423764,
+      "excess_ratio": 0.23924453480895483,
+      "false_positive_rate": 0.05863597355297371
+     },
+     "q4": {
+      "n_rows_weighted": 42804.70789908087,
+      "n_flagged_weighted": 4992.5089310475905,
+      "selection_rate": 0.11663457540273958,
+      "historical_crime_rate": 1.7091611271418383,
+      "disparate_impact_ratio": 11.663457540273958,
+      "excess_ratio": 4.223619882214499,
+      "false_positive_rate": 0.046485212144584266
+     }
+    },
+    "5.0": {
+     "q0": {
+      "n_rows_weighted": 211063.6615607489,
+      "n_flagged_weighted": 85.44735283794509,
+      "selection_rate": 0.0004048416113228065,
+      "historical_crime_rate": 0.06800298772683298,
+      "disparate_impact_ratio": 0.00809683222645613,
+      "excess_ratio": 0.07369324253672789,
+      "false_positive_rate": 0.19341449626551516
+     },
+     "q1": {
+      "n_rows_weighted": 132793.73471213272,
+      "n_flagged_weighted": 576.9049844346266,
+      "selection_rate": 0.00434436899967629,
+      "historical_crime_rate": 0.21968479478992226,
+      "disparate_impact_ratio": 0.08688737999352579,
+      "excess_ratio": 0.24479200107912197,
+      "false_positive_rate": 0.1185119339620823
+     },
+     "q2": {
+      "n_rows_weighted": 91057.59467708769,
+      "n_flagged_weighted": 557.9156590760599,
+      "selection_rate": 0.006127063437756775,
+      "historical_crime_rate": 0.39881218842853833,
+      "disparate_impact_ratio": 0.12254126875513549,
+      "excess_ratio": 0.1901754574344954,
+      "false_positive_rate": 0.22228198252999887
+     },
+     "q3": {
+      "n_rows_weighted": 65021.07471031817,
+      "n_flagged_weighted": 2867.579798668408,
+      "selection_rate": 0.04410231315683487,
+      "historical_crime_rate": 0.6981479014257848,
+      "disparate_impact_ratio": 0.8820462631366973,
+      "excess_ratio": 0.7819598364893015,
+      "false_positive_rate": 0.22663181462907683
+     },
+     "q4": {
+      "n_rows_weighted": 42804.70789908087,
+      "n_flagged_weighted": 23073.152204982493,
+      "selection_rate": 0.5390330488735313,
+      "historical_crime_rate": 1.7091611271418383,
+      "disparate_impact_ratio": 10.780660977470626,
+      "excess_ratio": 3.903937909546282,
+      "false_positive_rate": 0.19369714489036355
+     }
+    },
+    "10.0": {
+     "q0": {
+      "n_rows_weighted": 211063.6615607489,
+      "n_flagged_weighted": 143.66001918734258,
+      "selection_rate": 0.0006806478108312073,
+      "historical_crime_rate": 0.06800298772683298,
+      "disparate_impact_ratio": 0.006806478108312073,
+      "excess_ratio": 0.061949096637798316,
+      "false_positive_rate": 0.25492980408977983
+     },
+     "q1": {
+      "n_rows_weighted": 132793.73471213272,
+      "n_flagged_weighted": 933.4238508076746,
+      "selection_rate": 0.007029125679996349,
+      "historical_crime_rate": 0.21968479478992226,
+      "disparate_impact_ratio": 0.07029125679996348,
+      "excess_ratio": 0.1980349437595151,
+      "false_positive_rate": 0.2183873582328677
+     },
+     "q2": {
+      "n_rows_weighted": 91057.59467708769,
+      "n_flagged_weighted": 2695.72618093316,
+      "selection_rate": 0.02960462760402203,
+      "historical_crime_rate": 0.39881218842853833,
+      "disparate_impact_ratio": 0.2960462760402203,
+      "excess_ratio": 0.4594430638728664,
+      "false_positive_rate": 0.33850577034283524
+     },
+     "q3": {
+      "n_rows_weighted": 65021.07471031817,
+      "n_flagged_weighted": 14621.917088524177,
+      "selection_rate": 0.22487965869016666,
+      "historical_crime_rate": 0.6981479014257848,
+      "disparate_impact_ratio": 2.2487965869016664,
+      "excess_ratio": 1.9936240137086814,
+      "false_positive_rate": 0.35488081867257115
+     },
+     "q4": {
+      "n_rows_weighted": 42804.70789908087,
+      "n_flagged_weighted": 35919.27286054768,
+      "selection_rate": 0.8391430434529132,
+      "historical_crime_rate": 1.7091611271418383,
+      "disparate_impact_ratio": 8.391430434529132,
+      "excess_ratio": 3.038739782017041,
+      "false_positive_rate": 0.2584677054059407
+     }
+    },
+    "20.0": {
+     "q0": {
+      "n_rows_weighted": 211063.6615607489,
+      "n_flagged_weighted": 676.4948594788434,
+      "selection_rate": 0.0032051697316173625,
+      "historical_crime_rate": 0.06800298772683298,
+      "disparate_impact_ratio": 0.016025848658086813,
+      "excess_ratio": 0.14585911119146314,
+      "false_positive_rate": 0.47924315197717954
+     },
+     "q1": {
+      "n_rows_weighted": 132793.73471213272,
+      "n_flagged_weighted": 3675.0516111834477,
+      "selection_rate": 0.02767488706564464,
+      "historical_crime_rate": 0.21968479478992226,
+      "disparate_impact_ratio": 0.1383744353282232,
+      "excess_ratio": 0.3898489622395481,
+      "false_positive_rate": 0.4559158200274242
+     },
+     "q2": {
+      "n_rows_weighted": 91057.59467708769,
+      "n_flagged_weighted": 16935.820312284806,
+      "selection_rate": 0.18599020073331973,
+      "historical_crime_rate": 0.39881218842853833,
+      "disparate_impact_ratio": 0.9299510036665987,
+      "excess_ratio": 1.4432187565101564,
+      "false_positive_rate": 0.49839900082632416
+     },
+     "q3": {
+      "n_rows_weighted": 65021.07471031817,
+      "n_flagged_weighted": 46016.335478024164,
+      "selection_rate": 0.707714163185338,
+      "historical_crime_rate": 0.6981479014257848,
+      "disparate_impact_ratio": 3.5385708159266898,
+      "excess_ratio": 3.1370466292639603,
+      "false_positive_rate": 0.4625761915910561
+     },
+     "q4": {
+      "n_rows_weighted": 42804.70789908087,
+      "n_flagged_weighted": 41323.29773902882,
+      "selection_rate": 0.9653914199450977,
+      "historical_crime_rate": 1.7091611271418383,
+      "disparate_impact_ratio": 4.8269570997254885,
+      "excess_ratio": 1.7479578338241322,
+      "false_positive_rate": 0.28926595451223797
+     }
+    }
+   }
+  }
+ }
+}

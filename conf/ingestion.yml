@@ -1,0 +1,39 @@
+# Phase 1 (Ingestion/Bronze) configuration. See docs/01-plan.md, Phase 1,
+# and docs/decisions/ADR-003-reporting-delay-and-ingestion.md §B.
+
+socrata:
+  domain: "data.lacity.org"
+  dataset_id: "2nrs-mtv8"  # "Crime Data from 2020 to 2024" — effectively frozen (ADR-003 §B1), full snapshot only
+  # Verified live 2026-07-24: $limit=50000&$offset=0 returned exactly 50000
+  # rows (no server-side cap below this value on this resource) — offset
+  # arithmetic still uses len(page), not this value, as a second line of
+  # defense (see ingestion/socrata_client.py fetch_all()).
+  page_size: 50000
+  order_by: ":id"  # stable pagination order, required for correctness across retries
+  connect_timeout_seconds: 10
+  read_timeout_seconds: 60
+  max_retries: 5
+  backoff_base_seconds: 2
+  backoff_max_seconds: 60
+
+bronze:
+  root: "data/bronze/incidents"
+
+# Structural check (docs/01-plan.md, Phase 1, Acceptance §2(γ)): row_count
+# must fall in this range. Anchored to the known ADR-003 count of 1,004,847
+# rows (CSV vintage 2025-01-17; a live $select=count(1) on 2026-07-24
+# returned 1,004,894 — consistent with minor retro-edits) — wide enough to
+# tolerate that, tight enough to catch a broken pull (e.g. accidental
+# filtering, truncated pagination).
+expected_row_count:
+  min: 950000
+  max: 1050000
+
+# SocrataClient.fetch_all()'s hard stop against a server that ignores
+# $offset and re-serves the same non-empty page forever (see
+# max_accumulated_rows in ingestion/socrata_client.py). 2x
+# expected_row_count.max is a generous safety margin: a legitimate full
+# pull (~1.0M rows) sits well under 2 x 1,050,000 = 2,100,000, so this never
+# triggers on real data, while still aborting within a few million rows
+# instead of exhausting memory on a genuinely runaway loop.
+max_accumulated_rows_multiplier: 2

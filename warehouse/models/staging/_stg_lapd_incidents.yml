@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_lapd_incidents
+    description: >
+      1 row = 1 incident from the pinned bronze batch (conf/warehouse.yml's
+      active_batch_id), typed (dates -> DATE, lat/lon -> DOUBLE) and renamed
+      1:1 with bronze — no exclusion/classification logic (that's
+      int_incidents_cleaned, ADR-003 §B3). docs/01-plan.md, Phase 2.
+    columns:
+      - name: dr_no
+        description: Immutable incident id.
+        data_tests:
+          - unique
+          - not_null
+      - name: date_occ
+        description: >
+          Occurrence date (LAPD-local calendar date, no time component —
+          see the model's own comment on why this is DATE not TIMESTAMP).
+        data_tests:
+          - not_null
+      - name: date_rptd
+        description: Reporting date (ADR-003 §A1's date_rptd, as-of source).
+        data_tests:
+          - not_null
+      - name: crm_cd
+        description: Raw crime code — input to int_crime_taxonomy, never a feature itself.
+        data_tests:
+          - not_null

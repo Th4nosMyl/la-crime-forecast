@@ -1,0 +1,30 @@
+# dbt-duckdb profile. Committed (not ~/.dbt/profiles.yml) so a clean clone
+# is reproducible without a separate per-machine setup step — consistent
+# with the conf/-in-repo convention.
+#
+# `path` has NO default: warehouse/run_dbt.py is the only supported entry
+# point, and it always sets DBT_WAREHOUSE_PATH to an absolute path computed
+# from REPO_ROOT + conf/base.yml's warehouse_path (the single source of
+# truth for that value — never copied into this file). Running dbt directly
+# without going through run_dbt.py fails loudly here instead of silently
+# resolving a relative path against whatever the caller's cwd happens to be.
+la_crime_forecast:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DBT_WAREHOUSE_PATH') }}"
+      threads: 4
+      # module_paths: makes `warehouse.dbt_plugins.h3_udf` importable below.
+      # `dbt` runs as its own subprocess (warehouse/run_dbt.py), so REPO_ROOT
+      # is not on its sys.path by default — DBT_MODULE_PATH is set there for
+      # exactly this, same "no default, fails loudly if bypassed" pattern as
+      # DBT_WAREHOUSE_PATH above.
+      module_paths:
+        - "{{ env_var('DBT_MODULE_PATH') }}"
+      # h3_cell mapping (ADR-003 §A1 revision 2026-07-26): Python `h3`
+      # package via a dbt-duckdb connection plugin, not the DuckDB h3
+      # community extension — see warehouse/dbt_plugins/h3_udf.py.
+      plugins:
+        - module: warehouse.dbt_plugins.h3_udf
+          alias: h3_udf

@@ -1,0 +1,41 @@
+{
+ "meta": {
+  "script": "analysis/reanalysis_2026_12/base_rate_vs_b1.py",
+  "description": "Pearson/Spearman correlation between base_rate_total and B1 per-cell predictions.",
+  "generated_utc": "2026-12-02T21:48:28Z",
+  "git_sha": "fc758d3577c30725dac6ee3a676b9a7aeed2eebb",
+  "dirty": true,
+  "modified_tracked": [
+   "docs/REVIEW.md"
+  ],
+  "python": "3.11.18",
+  "packages": {
+   "lightgbm": "4.7.0",
+   "pandas": "3.0.5",
+   "duckdb": "1.5.5",
+   "numpy": "2.4.6",
+   "h3": "4.5.0",
+   "scikit-learn": "1.9.0"
+  },
+  "seed": 42,
+  "inputs": [
+   "data/warehouse.duckdb (read-only)"
+  ]
+ },
+ "results": {
+  "b1_train_end_2022-12-31": {
+   "n_cells": 1488,
+   "pearson": 0.9977823552857965,
+   "spearman": 0.9979829728118058,
+   "cells_with_b1_zero": 1,
+   "mean_abs_rel_diff_pct_excl_b1_zero": 8.672891197507335
+  },
+  "b1_train_end_2023-11-30": {
+   "n_cells": 1488,
+   "pearson": 0.9945775873659256,
+   "spearman": 0.9959958854804557,
+   "cells_with_b1_zero": 1,
+   "mean_abs_rel_diff_pct_excl_b1_zero": 11.344721241173449
+  }
+ }
+}

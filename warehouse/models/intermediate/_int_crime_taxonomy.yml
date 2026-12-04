@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: int_crime_taxonomy
+    description: >
+      140 crm_cd codes classified into violent/property/vehicle/excluded
+      per ADR-002 (docs/decisions/ADR-002-crime-taxonomy.md). Lookup grain
+      (1 row = 1 code), not per-incident. Source of truth is
+      conf/crime_taxonomy.yml, read directly via the crime_taxonomy dbt var
+      (warehouse/run_dbt.py) — already pinned to ADR-002 by
+      tests/test_crime_taxonomy.py. excluded codes are present here, not
+      dropped — fct_incident (Phase 2, marts) is the model that
+      structurally excludes them from y_total via INNER JOIN, per
+      docs/01-plan.md's Phase 2 acceptance criteria.
+    columns:
+      - name: crm_cd
+        description: LAPD crime code, matches int_incidents_cleaned.crm_cd.
+        data_tests:
+          - not_null
+          - unique
+      - name: category
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["violent", "property", "vehicle", "excluded"]

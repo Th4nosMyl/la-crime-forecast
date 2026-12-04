@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: dim_h3_cell
+    description: >
+      The spatial grid — one row per H3 resolution-8 cell that clears the
+      docs/00-problem-statement.md §2 membership rule (>= 5 in-scope
+      incidents in the train window, strict as-of: both date_occ and
+      date_rptd within 2020-01-01..2022-12-31). Defines which cells exist
+      for panel_cell_day's cross join with dim_date, and carries the static
+      centroid/downtown-distance columns (docs/01-plan.md Phase 2 marts).
+      See this model's own comment for the bbox-polyfill alternative that
+      was measured and rejected, and
+      docs/decisions/ADR-005-downtown-anchor.md for the dist_to_downtown_km
+      anchor.
+    columns:
+      - name: h3_index
+        description: H3 resolution-8 cell id, matches int_reporting_triangle.h3_cell.
+        data_tests:
+          - not_null
+          - unique
+      - name: centroid_lat
+        data_tests:
+          - not_null
+      - name: centroid_lon
+        data_tests:
+          - not_null
+      - name: dist_to_downtown_km
+        description: >
+          Haversine distance (km) from the cell centroid to the LA City
+          Hall anchor (ADR-005) — exogenous constant, not train/test-bound.
+        data_tests:
+          - not_null

@@ -1,0 +1,574 @@
+# Auto-generated from docs/decisions/ADR-002-crime-taxonomy.md.
+# Do not hand-edit the mapping here without updating the ADR first —
+# tests/test_crime_taxonomy.py enforces that the two stay in sync.
+#
+# exclusion_criterion: null | "1" | "2" | "both" | "3".
+# category == "excluded" iff exclusion_criterion is not null (enforced by test).
+# "3" = residual: passes both positive inclusion criteria (victim-generated,
+# spatially valid) but does not fit the definition of violent/property/vehicle
+# — either no human victim/property (840, 926, 943, 946), or a human victim but
+# the act itself is not violence/theft (900, 901, 902 — court/restraining order
+# violations, treated as one group to avoid an administrative-code artifact).
+# See the ADR's "Κριτήριο [3]" section and boundary case #12.
+
+codes:
+  - code: 110
+    description: "CRIMINAL HOMICIDE"
+    category: violent
+    exclusion_criterion: null
+  - code: 113
+    description: "MANSLAUGHTER, NEGLIGENT"
+    category: violent
+    exclusion_criterion: null
+  - code: 121
+    description: "RAPE, FORCIBLE"
+    category: violent
+    exclusion_criterion: null
+  - code: 122
+    description: "RAPE, ATTEMPTED"
+    category: violent
+    exclusion_criterion: null
+  - code: 210
+    description: "ROBBERY"
+    category: violent
+    exclusion_criterion: null
+  - code: 220
+    description: "ATTEMPTED ROBBERY"
+    category: violent
+    exclusion_criterion: null
+  - code: 230
+    description: "ASSAULT WITH DEADLY WEAPON, AGGRAVATED ASSAULT"
+    category: violent
+    exclusion_criterion: null
+  - code: 231
+    description: "ASSAULT WITH DEADLY WEAPON ON POLICE OFFICER"
+    category: violent
+    exclusion_criterion: null
+  - code: 235
+    description: "CHILD ABUSE (PHYSICAL) - AGGRAVATED ASSAULT"
+    category: violent
+    exclusion_criterion: null
+  - code: 236
+    description: "INTIMATE PARTNER - AGGRAVATED ASSAULT"
+    category: violent
+    exclusion_criterion: null
+  - code: 237
+    description: "CHILD NEGLECT"
+    category: violent
+    exclusion_criterion: null
+  - code: 250
+    description: "SHOTS FIRED AT MOVING VEHICLE, TRAIN OR AIRCRAFT"
+    category: violent
+    exclusion_criterion: null
+  - code: 251
+    description: "SHOTS FIRED AT INHABITED DWELLING"
+    category: violent
+    exclusion_criterion: null
+  - code: 310
+    description: "BURGLARY"
+    category: property
+    exclusion_criterion: null
+  - code: 320
+    description: "BURGLARY, ATTEMPTED"
+    category: property
+    exclusion_criterion: null
+  - code: 330
+    description: "BURGLARY FROM VEHICLE"
+    category: vehicle
+    exclusion_criterion: null
+  - code: 331
+    description: "THEFT FROM MOTOR VEHICLE - GRAND ($950.01 AND OVER)"
+    category: vehicle
+    exclusion_criterion: null
+  - code: 341
+    description: "THEFT-GRAND ($950.01 & OVER) EXCPT,GUNS,FOWL,LIVESTK,PROD"
+    category: property
+    exclusion_criterion: null
+  - code: 343
+    description: "SHOPLIFTING-GRAND THEFT ($950.01 & OVER)"
+    category: property
+    exclusion_criterion: null
+  - code: 345
+    description: "DISHONEST EMPLOYEE - GRAND THEFT"
+    category: property
+    exclusion_criterion: null
+  - code: 347
+    description: "GRAND THEFT / INSURANCE FRAUD"
+    category: excluded
+    exclusion_criterion: "2"
+  - code: 349
+    description: "GRAND THEFT / AUTO REPAIR"
+    category: property
+    exclusion_criterion: null
+  - code: 350
+    description: "THEFT, PERSON"
+    category: property
+    exclusion_criterion: null
+  - code: 351
+    description: "PURSE SNATCHING"
+    category: property
+    exclusion_criterion: null
+  - code: 352
+    description: "PICKPOCKET"
+    category: property
+    exclusion_criterion: null
+  - code: 353
+    description: "DRUNK ROLL"
+    category: property
+    exclusion_criterion: null
+  - code: 354
+    description: "THEFT OF IDENTITY"
+    category: excluded
+    exclusion_criterion: "2"
+  - code: 410
+    description: "BURGLARY FROM VEHICLE, ATTEMPTED"
+    category: vehicle
+    exclusion_criterion: null
+  - code: 420
+    description: "THEFT FROM MOTOR VEHICLE - PETTY ($950 & UNDER)"
+    category: vehicle
+    exclusion_criterion: null
+  - code: 421
+    description: "THEFT FROM MOTOR VEHICLE - ATTEMPT"
+    category: vehicle
+    exclusion_criterion: null
+  - code: 432
+    description: "BLOCKING DOOR INDUCTION CENTER"
+    category: excluded
+    exclusion_criterion: "1"
+  - code: 433
+    description: "DRIVING WITHOUT OWNER CONSENT (DWOC)"
+    category: vehicle
+    exclusion_criterion: null
+  - code: 434
+    description: "FALSE IMPRISONMENT"
+    category: violent
+    exclusion_criterion: null
+  - code: 435
+    description: "LYNCHING"
+    category: excluded
+    exclusion_criterion: "1"
+  - code: 436
+    description: "LYNCHING - ATTEMPTED"
+    category: excluded
+    exclusion_criterion: "1"
+  - code: 437
+    description: "RESISTING ARREST"
+    category: excluded
+    exclusion_criterion: "1"
+  - code: 438
+    description: "RECKLESS DRIVING"
+    category: excluded
+    exclusion_criterion: "1"
+  - code: 439
+    description: "FALSE POLICE REPORT"
+    category: excluded
+    exclusion_criterion: "1"
+  - code: 440
+    description: "THEFT PLAIN - PETTY ($950 & UNDER)"
+    category: property
+    exclusion_criterion: null
+  - code: 441
+    description: "THEFT PLAIN - ATTEMPT"
+    category: property
+    exclusion_criterion: null
+  - code: 442
+    description: "SHOPLIFTING - PETTY THEFT ($950 & UNDER)"
+    category: property
+    exclusion_criterion: null
+  - code: 443
+    description: "SHOPLIFTING - ATTEMPT"
+    category: property
+    exclusion_criterion: null
+  - code: 444
+    description: "DISHONEST EMPLOYEE - PETTY THEFT"
+    category: property
+    exclusion_criterion: null
+  - code: 445
+    description: "DISHONEST EMPLOYEE ATTEMPTED THEFT"
+    category: property
+    exclusion_criterion: null
+  - code: 446
+    description: "PETTY THEFT - AUTO REPAIR"
+    category: property
+    exclusion_criterion: null
+  - code: 450
+    description: "THEFT FROM PERSON - ATTEMPT"
+    category: property
+    exclusion_criterion: null
+  - code: 451
+    description: "PURSE SNATCHING - ATTEMPT"
+    category: property
+    exclusion_criterion: null
+  - code: 452
+    description: "PICKPOCKET, ATTEMPT"
+    category: property
+    exclusion_criterion: null
+  - code: 453
+    description: "DRUNK ROLL - ATTEMPT"
+    category: property
+    exclusion_criterion: null
+  - code: 470
+    description: "TILL TAP - GRAND THEFT ($950.01 & OVER)"
+    category: property
+    exclusion_criterion: null
+  - code: 471
+    description: "TILL TAP - PETTY ($950 & UNDER)"
+    category: property
+    exclusion_criterion: null
+  - code: 473
+    description: "THEFT, COIN MACHINE - GRAND ($950.01 & OVER)"
+    category: property
+    exclusion_criterion: null
+  - code: 474
+    description: "THEFT, COIN MACHINE - PETTY ($950 & UNDER)"
+    category: property
+    exclusion_criterion: null
+  - code: 475
+    description: "THEFT, COIN MACHINE - ATTEMPT"
+    category: property
+    exclusion_criterion: null
+  - code: 480
+    description: "BIKE - STOLEN"
+    category: property
+    exclusion_criterion: null
+  - code: 485
+    description: "BIKE - ATTEMPTED STOLEN"
+    category: property
+    exclusion_criterion: null
+  - code: 487
+    description: "BOAT - STOLEN"
+    category: property
+    exclusion_criterion: null
+  - code: 510
+    description: "VEHICLE - STOLEN"
+    category: vehicle
+    exclusion_criterion: null
+  - code: 520
+    description: "VEHICLE - ATTEMPT STOLEN"
+    category: vehicle
+    exclusion_criterion: null
+  - code: 522
+    description: "VEHICLE, STOLEN - OTHER (MOTORIZED SCOOTERS, BIKES, ETC)"
+    category: vehicle
+    exclusion_criterion: null
+  - code: 622
+    description: "BATTERY ON A FIREFIGHTER"
+    category: violent
+    exclusion_criterion: null
+  - code: 623
+    description: "BATTERY POLICE (SIMPLE)"
+    category: violent
+    exclusion_criterion: null
+  - code: 624
+    description: "BATTERY - SIMPLE ASSAULT"
+    category: violent
+    exclusion_criterion: null
+  - code: 625
+    description: "OTHER ASSAULT"
+    category: violent
+    exclusion_criterion: null
+  - code: 626
+    description: "INTIMATE PARTNER - SIMPLE ASSAULT"
+    category: violent
+    exclusion_criterion: null
+  - code: 627
+    description: "CHILD ABUSE (PHYSICAL) - SIMPLE ASSAULT"
+    category: violent
+    exclusion_criterion: null
+  - code: 647
+    description: "THROWING OBJECT AT MOVING VEHICLE"
+    category: excluded
+    exclusion_criterion: "1"
+  - code: 648
+    description: "ARSON"
+    category: property
+    exclusion_criterion: null
+  - code: 649
+    description: "DOCUMENT FORGERY / STOLEN FELONY"
+    category: excluded
+    exclusion_criterion: "2"
+  - code: 651
+    description: "DOCUMENT WORTHLESS ($200.01 & OVER)"
+    category: excluded
+    exclusion_criterion: "2"
+  - code: 652
+    description: "DOCUMENT WORTHLESS ($200 & OVER)"
+    category: excluded
+    exclusion_criterion: "2"
+  - code: 653
+    description: "CREDIT CARDS, FRAUD USE ($950.01 & OVER)"
+    category: excluded
+    exclusion_criterion: "2"
+  - code: 654
+    description: "CREDIT CARDS, FRAUD USE ($950 & UNDER)"
+    category: excluded
+    exclusion_criterion: "2"
+  - code: 660
+    description: "COUNTERFEIT"
+    category: excluded
+    exclusion_criterion: "2"
+  - code: 661
+    description: "UNAUTHORIZED COMPUTER ACCESS"
+    category: excluded
+    exclusion_criterion: "2"
+  - code: 662
+    description: "BUNCO, GRAND THEFT"
+    category: excluded
+    exclusion_criterion: "2"
+  - code: 664
+    description: "BUNCO, PETTY THEFT"
+    category: excluded
+    exclusion_criterion: "2"
+  - code: 666
+    description: "BUNCO, ATTEMPT"
+    category: excluded
+    exclusion_criterion: "2"
+  - code: 668
+    description: "EMBEZZLEMENT, GRAND THEFT ($950.01 & OVER)"
+    category: excluded
+    exclusion_criterion: "2"
+  - code: 670
+    description: "EMBEZZLEMENT, PETTY THEFT ($950 & UNDER)"
+    category: excluded
+    exclusion_criterion: "2"
+  - code: 740
+    description: "VANDALISM - FELONY ($400 & OVER, ALL CHURCH VANDALISMS)"
+    category: property
+    exclusion_criterion: null
+  - code: 745
+    description: "VANDALISM - MISDEAMEANOR ($399 OR UNDER)"
+    category: property
+    exclusion_criterion: null
+  - code: 753
+    description: "DISCHARGE FIREARMS/SHOTS FIRED"
+    category: excluded
+    exclusion_criterion: "1"
+  - code: 755
+    description: "BOMB SCARE"
+    category: excluded
+    exclusion_criterion: "1"
+  - code: 756
+    description: "WEAPONS POSSESSION/BOMBING"
+    category: excluded
+    exclusion_criterion: "1"
+  - code: 760
+    description: "LEWD/LASCIVIOUS ACTS WITH CHILD"
+    category: violent
+    exclusion_criterion: null
+  - code: 761
+    description: "BRANDISH WEAPON"
+    category: violent
+    exclusion_criterion: null
+  - code: 762
+    description: "LEWD CONDUCT"
+    category: excluded
+    exclusion_criterion: "1"
+  - code: 763
+    description: "STALKING"
+    category: violent
+    exclusion_criterion: null
+  - code: 805
+    description: "PIMPING"
+    category: excluded
+    exclusion_criterion: "1"
+  - code: 806
+    description: "PANDERING"
+    category: excluded
+    exclusion_criterion: "1"
+  - code: 810
+    description: "SEX, UNLAWFUL (INC MUTUAL CONSENT, PENETRATION W/ FRGN OBJ)"
+    category: violent
+    exclusion_criterion: null
+  - code: 812
+    description: "CRM AGNST CHLD (13 OR UNDER) (14-15 & SUSP 10 YRS OLDER)"
+    category: violent
+    exclusion_criterion: null
+  - code: 813
+    description: "CHILD ANNOYING (17YRS & UNDER)"
+    category: violent
+    exclusion_criterion: null
+  - code: 814
+    description: "CHILD PORNOGRAPHY"
+    category: excluded
+    exclusion_criterion: "both"
+  - code: 815
+    description: "SEXUAL PENETRATION W/FOREIGN OBJECT"
+    category: violent
+    exclusion_criterion: null
+  - code: 820
+    description: "ORAL COPULATION"
+    category: violent
+    exclusion_criterion: null
+  - code: 821
+    description: "SODOMY/SEXUAL CONTACT B/W PENIS OF ONE PERS TO ANUS OTH"
+    category: violent
+    exclusion_criterion: null
+  - code: 822
+    description: "HUMAN TRAFFICKING - COMMERCIAL SEX ACTS"
+    category: excluded
+    exclusion_criterion: "both"
+  - code: 830
+    description: "INCEST (SEXUAL ACTS BETWEEN BLOOD RELATIVES)"
+    category: violent
+    exclusion_criterion: null
+  - code: 840
+    description: "BEASTIALITY, CRIME AGAINST NATURE SEXUAL ASSLT WITH ANIM"
+    category: excluded
+    exclusion_criterion: "3"
+  - code: 845
+    description: "SEX OFFENDER REGISTRANT OUT OF COMPLIANCE"
+    category: excluded
+    exclusion_criterion: "1"
+  - code: 850
+    description: "INDECENT EXPOSURE"
+    category: violent
+    exclusion_criterion: null
+  - code: 860
+    description: "BATTERY WITH SEXUAL CONTACT"
+    category: violent
+    exclusion_criterion: null
+  - code: 865
+    description: "DRUGS, TO A MINOR"
+    category: excluded
+    exclusion_criterion: "1"
+  - code: 870
+    description: "CHILD ABANDONMENT"
+    category: violent
+    exclusion_criterion: null
+  - code: 880
+    description: "DISRUPT SCHOOL"
+    category: excluded
+    exclusion_criterion: "1"
+  - code: 882
+    description: "INCITING A RIOT"
+    category: excluded
+    exclusion_criterion: "1"
+  - code: 884
+    description: "FAILURE TO DISPERSE"
+    category: excluded
+    exclusion_criterion: "1"
+  - code: 886
+    description: "DISTURBING THE PEACE"
+    category: excluded
+    exclusion_criterion: "1"
+  - code: 888
+    description: "TRESPASSING"
+    category: excluded
+    exclusion_criterion: "1"
+  - code: 890
+    description: "FAILURE TO YIELD"
+    category: excluded
+    exclusion_criterion: "1"
+  - code: 900
+    description: "VIOLATION OF COURT ORDER"
+    category: excluded
+    exclusion_criterion: "3"
+  - code: 901
+    description: "VIOLATION OF RESTRAINING ORDER"
+    category: excluded
+    exclusion_criterion: "3"
+  - code: 902
+    description: "VIOLATION OF TEMPORARY RESTRAINING ORDER"
+    category: excluded
+    exclusion_criterion: "3"
+  - code: 903
+    description: "CONTEMPT OF COURT"
+    category: excluded
+    exclusion_criterion: "1"
+  - code: 904
+    description: "FIREARMS EMERGENCY PROTECTIVE ORDER (FIREARMS EPO)"
+    category: excluded
+    exclusion_criterion: "1"
+  - code: 906
+    description: "FIREARMS RESTRAINING ORDER (FIREARMS RO)"
+    category: excluded
+    exclusion_criterion: "1"
+  - code: 910
+    description: "KIDNAPPING"
+    category: violent
+    exclusion_criterion: null
+  - code: 920
+    description: "KIDNAPPING - GRAND ATTEMPT"
+    category: violent
+    exclusion_criterion: null
+  - code: 921
+    description: "HUMAN TRAFFICKING - INVOLUNTARY SERVITUDE"
+    category: excluded
+    exclusion_criterion: "both"
+  - code: 922
+    description: "CHILD STEALING"
+    category: violent
+    exclusion_criterion: null
+  - code: 924
+    description: "TELEPHONE PROPERTY - DAMAGE"
+    category: property
+    exclusion_criterion: null
+  - code: 926
+    description: "TRAIN WRECKING"
+    category: excluded
+    exclusion_criterion: "3"
+  - code: 928
+    description: "THREATENING PHONE CALLS/LETTERS"
+    category: violent
+    exclusion_criterion: null
+  - code: 930
+    description: "CRIMINAL THREATS - NO WEAPON DISPLAYED"
+    category: violent
+    exclusion_criterion: null
+  - code: 931
+    description: "REPLICA FIREARMS (SALE,DISPLAY,MANUFACTURE OR DISTRIBUTE)"
+    category: excluded
+    exclusion_criterion: "1"
+  - code: 932
+    description: "PEEPING TOM"
+    category: excluded
+    exclusion_criterion: "1"
+  - code: 933
+    description: "PROWLER"
+    category: excluded
+    exclusion_criterion: "1"
+  - code: 940
+    description: "EXTORTION"
+    category: excluded
+    exclusion_criterion: "2"
+  - code: 942
+    description: "BRIBERY"
+    category: excluded
+    exclusion_criterion: "1"
+  - code: 943
+    description: "CRUELTY TO ANIMALS"
+    category: excluded
+    exclusion_criterion: "3"
+  - code: 944
+    description: "CONSPIRACY"
+    category: excluded
+    exclusion_criterion: "1"
+  - code: 946
+    description: "OTHER MISCELLANEOUS CRIME"
+    category: excluded
+    exclusion_criterion: "3"
+  - code: 948
+    description: "BIGAMY"
+    category: excluded
+    exclusion_criterion: "1"
+  - code: 949
+    description: "ILLEGAL DUMPING"
+    category: excluded
+    exclusion_criterion: "1"
+  - code: 950
+    description: "DEFRAUDING INNKEEPER/THEFT OF SERVICES, OVER $950.01"
+    category: property
+    exclusion_criterion: null
+  - code: 951
+    description: "DEFRAUDING INNKEEPER/THEFT OF SERVICES, $950 & UNDER"
+    category: property
+    exclusion_criterion: null
+  - code: 954
+    description: "CONTRIBUTING (TO DELINQUENCY OF A MINOR)"
+    category: excluded
+    exclusion_criterion: "1"
+  - code: 956
+    description: "LETTERS, LEWD - TELEPHONE CALLS, LEWD"
+    category: violent
+    exclusion_criterion: null

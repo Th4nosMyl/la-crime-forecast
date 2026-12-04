@@ -1,0 +1,8 @@
+# Phase 7 UI/UX pass — theming only (docs/decisions/ADR-010-streamlit-
+# serving-path.md's scope: presentation/copy layer, no ADR needed).
+# primaryColor/font only, deliberately no backgroundColor/textColor
+# override — those are left to Streamlit's own default light/dark
+# toggle, which a hardcoded background/text pair would otherwise break.
+[theme]
+primaryColor = "#B3261E"
+font = "sans serif"

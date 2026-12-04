@@ -1,0 +1,14 @@
+{
+  "best_params": {
+    "num_leaves": 21,
+    "max_depth": 7,
+    "learning_rate": 0.011240768803005551,
+    "min_child_samples": 152,
+    "subsample": 0.6293899908000085,
+    "colsample_bytree": 0.831261142176991,
+    "reg_alpha": 6.388511557344611e-06,
+    "reg_lambda": 0.0004793052550782129
+  },
+  "n_estimators": 1124,
+  "best_value": 0.6987060668851541
+}

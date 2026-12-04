@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: fct_incident
+    description: >
+      Incident-grain fact table (docs/01-plan.md:143). Structurally
+      excludes category = 'excluded' (INNER JOIN against int_crime_taxonomy,
+      ADR-002 §3) and incidents with date_occ >= 2024-01-01 (usable-range
+      cutoff, docs/00-problem-statement.md §5 / ADR-003 §A5). Deliberately
+      NOT filtered to dim_h3_cell's grid — every incident that happened is
+      here, grid membership is panel_cell_day's concern, see this model's
+      own comment for the measured 253-row gap that reconciles.
+    columns:
+      - name: dr_no
+        description: Immutable incident id.
+        data_tests:
+          - not_null
+          - unique
+      - name: date_occ
+        data_tests:
+          - not_null
+      - name: date_rptd
+        data_tests:
+          - not_null
+      - name: lat
+        data_tests:
+          - not_null
+      - name: lon
+        data_tests:
+          - not_null
+      - name: h3_cell
+        data_tests:
+          - not_null
+      - name: category
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["violent", "property", "vehicle"]

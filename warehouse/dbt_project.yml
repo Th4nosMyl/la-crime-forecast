@@ -1,0 +1,32 @@
+# dbt project for the Phase 2 warehouse (docs/01-plan.md, Phase 2). Run only
+# via warehouse/run_dbt.py, never `dbt` invoked directly — that entrypoint is
+# what wires conf/base.yml's warehouse_path and conf/warehouse.yml's vars in
+# as absolute values (see run_dbt.py's docstring for why).
+name: "la_crime_forecast"
+version: "1.0.0"
+config-version: 2
+
+profile: "la_crime_forecast"
+
+model-paths: ["models"]
+test-paths: ["tests"]
+clean-targets: ["target"]
+
+models:
+  la_crime_forecast:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      # table, not view (unlike staging/intermediate above): panel_cell_day
+      # (next model) cross-joins dim_h3_cell x dim_date — recomputing the
+      # UDF-based centroid/distance columns on every read of that join would
+      # be pure waste.
+      +materialized: table
+
+# Deliberately NO defaults here for active_batch_id / expected_row_count.
+# Both are required in conf/warehouse.yml and passed in by run_dbt.py via
+# --vars. A missing default means `dbt build` run directly (bypassing
+# run_dbt.py) fails loudly with dbt's own "Required var ... not found"
+# error instead of silently reading an implicit/stale value.

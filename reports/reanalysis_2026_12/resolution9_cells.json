@@ -1,0 +1,56 @@
+{
+ "meta": {
+  "script": "analysis/reanalysis_2026_12/resolution9_cells.py",
+  "description": "Grid size and share of zero cell-days at H3 resolution 8 vs 9.",
+  "generated_utc": "2026-12-02T22:56:28Z",
+  "git_sha": "fc758d3577c30725dac6ee3a676b9a7aeed2eebb",
+  "dirty": true,
+  "modified_tracked": [
+   "docs/REVIEW.md"
+  ],
+  "python": "3.11.18",
+  "packages": {
+   "lightgbm": "4.7.0",
+   "pandas": "3.0.5",
+   "duckdb": "1.5.5",
+   "numpy": "2.4.6",
+   "h3": "4.5.0",
+   "scikit-learn": "1.9.0"
+  },
+  "seed": 42,
+  "inputs": [
+   "data/warehouse.duckdb (read-only): fct_incident, panel_cell_day"
+  ]
+ },
+ "results": {
+  "panel_cell_day_distinct_cells": {
+   "n_cells": 1488
+  },
+  "res8/strict_asof": {
+   "n_cells": 1488,
+   "cell_days": 2173968,
+   "cell_days_with_incident": 486444,
+   "zero_share_pct": 77.6241416616988
+  },
+  "res8/date_occ_only": {
+   "n_cells": 1489,
+   "cell_days": 2175429,
+   "cell_days_with_incident": 486454,
+   "zero_share_pct": 77.6387094223714
+  },
+  "res9/strict_asof": {
+   "n_cells": 7563,
+   "cell_days": 11049543,
+   "cell_days_with_incident": 636113,
+   "zero_share_pct": 94.24308317547613
+  },
+  "res9/date_occ_only": {
+   "n_cells": 7568,
+   "cell_days": 11056848,
+   "cell_days_with_incident": 636149,
+   "zero_share_pct": 94.24656104524544
+  },
+  "note_res8_difference": "res8/strict_asof equals the panel (1,488); res8/date_occ_only has one extra cell whose incidents in the train window were only partly reported by 2022-12-31 (4 of 6).",
+  "n_days": 1461
+ }
+}

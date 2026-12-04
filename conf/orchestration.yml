@@ -1,0 +1,25 @@
+# Phase 6 (Orchestration) configuration. See docs/01-plan.md Phase 6,
+# docs/decisions/ADR-009-orchestration-mlflow-registry.md.
+#
+# No category list here (reviewed decision, ADR-009): the modeled
+# categories are src/models/evaluate/backtest.py's CATEGORIES — a modeling
+# decision, not an orchestration config value. Re-declaring it here would
+# be a second, driftable source of truth for the same list.
+
+# MLflow local backend (Stack: "Tracking: MLflow (local file
+# backend)"). sqlite, not a literal file:// store (implementation
+# finding, ADR-009): mlflow's raw filesystem tracking store is
+# maintenance-mode as of mlflow 3.x and refuses to initialize without an
+# explicit, documented-deprecated escape hatch
+# (MLFLOW_ALLOW_FILE_STORE=true). sqlite is still one local, gitignored,
+# server-less file (data/mlflow/mlflow.db — same single-file-artifact
+# pattern as data/warehouse.duckdb), not a networked tracking server.
+#
+# Relative to REPO_ROOT, resolved to an absolute sqlite:/// URI by
+# src/models/train/publish.py (same "never hand-copy a relative path into
+# a tool config" convention as src/common/io.py's warehouse_path and
+# warehouse/run_dbt.py's DBT_WAREHOUSE_PATH) — a relative sqlite URI would
+# resolve against the process's cwd, not REPO_ROOT, if passed through
+# unchanged.
+mlflow_tracking_db: "data/mlflow/mlflow.db"
+mlflow_experiment_name: "lgbm_poisson_production"

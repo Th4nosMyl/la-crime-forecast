@@ -1,0 +1,57 @@
+# Phase 2 (Warehouse/dbt) configuration. See docs/01-plan.md, Phase 2, and
+# docs/decisions/ADR-003-reporting-delay-and-ingestion.md §B3.
+#
+# `conf/base.yml` documents that dbt vars go in their own conf/*.yml file
+# once a real caller exists — this is that file, first used by
+# `warehouse/run_dbt.py`.
+
+# The one bronze batch every Phase 2 model reads. Pinned to a specific value,
+# never "latest" (docs/01-plan.md, Phase 2, and ingestion/schema.py's
+# batch_id/_ingestion_batch_id docstring) — changing it is a deliberate,
+# versioned commit that edits this one line.
+active_batch_id: "92ee3191-75f1-4917-ac04-a9480cf1b8f5"
+
+# External anchor for the row-count singular test on stg_lapd_incidents
+# (mirrors the role of ingestion/conf.yml's expected_row_count for the
+# bronze structural check (γ)) — the exact row_count of active_batch_id,
+# measured via `reports/ingestion/92ee3191..._manifest.json`.
+expected_row_count: 1004894
+
+# External anchor for int_incidents_cleaned_row_count_matches_expected.sql.
+# 1,004,894 - 2,240 (ADR-004 bbox/invalid-coords filter, measured) = the
+# expected row count after that model's filter. Catches transcription/
+# off-by-one between this number and the model's WHERE clause — see that
+# test's own comment for what it does NOT validate (the bbox choice itself,
+# that's ADR-004).
+expected_cleaned_row_count: 1002654
+
+# External anchor for dim_h3_cell_row_count_matches_expected.sql. Measured,
+# not the "~1.700 cells" estimate in docs/00-problem-statement.md §2: count
+# of h3_cell with >=5 in-scope incidents where date_occ is in the train
+# window (2020-01-01..2022-12-31) AND date_rptd <= 2022-12-31 (strict as-of
+# — see warehouse/models/marts/dim_h3_cell.sql's own comment for why strict,
+# not just date_occ-in-window).
+expected_grid_cell_count: 1488
+
+# External anchor for dim_date_row_count_matches_expected.sql. 2020-01-01
+# through 2023-12-31 inclusive (the usable range, ADR-003's cutoff) = 1,461
+# days (2020 is a leap year: 366 + 365 + 365 + 365).
+expected_date_row_count: 1461
+
+# External anchor for dim_date_is_us_holiday_count_matches_expected.sql. 11
+# US federal holidays x 4 years (2020-2023), minus 1 since Juneteenth was
+# not yet a federal holiday in 2020 — see warehouse/models/marts/dim_date.sql
+# for the full derivation and its revision trigger.
+expected_holiday_count: 43
+
+# External anchor for fct_incident_row_count_matches_expected.sql. Measured:
+# int_incidents_cleaned INNER JOIN int_crime_taxonomy (category !=
+# 'excluded') WHERE date_occ <= 2023-12-31 (usable-range cutoff, ADR-003
+# §A5) = 861,735 non-excluded incidents minus 110,737 with
+# date_occ >= 2024-01-01.
+expected_incident_row_count: 750998
+
+# External anchor for panel_cell_day_row_count_matches_expected.sql. The
+# dense grid: expected_grid_cell_count (1,488) x expected_date_row_count
+# (1,461) = 2,173,968.
+expected_panel_row_count: 2173968

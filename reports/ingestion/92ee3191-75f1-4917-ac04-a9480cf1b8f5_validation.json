@@ -1,0 +1,11 @@
+{
+  "violation_count": 0,
+  "violations": [],
+  "normalized_optional_columns": [],
+  "unexpected_columns": [],
+  "batch_id": "92ee3191-75f1-4917-ac04-a9480cf1b8f5",
+  "git_sha": "252def91ac5ae0183e9922d3848a75a461e39fac",
+  "git_dirty": true,
+  "row_count": 1004894,
+  "timestamp": "2026-07-24T23:24:17.690357+00:00"
+}

@@ -1,0 +1,41 @@
+version: 2
+
+sources:
+  - name: bronze
+    schema: main
+    description: >
+      Raw bronze layer written by ingestion/bronze.py (Phase 1). NOT a dbt
+      seed/table — `bronze_incidents` is a DuckDB view created and
+      (re)pointed at the parquet tree by refresh_bronze_view(). Returns
+      N x dataset rows after N ingestion batches, by design (ADR-003 §B) —
+      every model reading from it MUST filter to one batch_id, never
+      SELECT * (docs/01-plan.md, Phase 2).
+    tables:
+      - name: bronze_incidents
+        description: >
+          1 row = 1 raw incident as returned by the Socrata API, plus our
+          own lineage columns and the two hive partition columns
+          (batch_id, ingest_date). Column list and raw-fidelity policy:
+          ADR-003 §B3 / ingestion/schema.py.
+        columns:
+          - name: dr_no
+            description: Immutable incident id (idempotency/dedup key).
+          - name: batch_id
+            description: >
+              Hive partition key (parquet path segment) — the cheap column
+              to filter on for partition pruning. Must always equal
+              _ingestion_batch_id for every row (see the singular test
+              stg_lapd_incidents_batch_id_columns_agree.sql); the two exist
+              as separate columns only because one is a path-derived
+              partition key and the other is a row-level value written by
+              bronze.py, not because they can legitimately diverge.
+          - name: _ingestion_batch_id
+            description: >
+              Row-level batch id written by ingestion/bronze.py — the
+              authoritative source of truth for a row's batch
+              (ingestion/schema.py's LINEAGE_COLUMNS docstring).
+
+# Singular tests over this raw source (not the filtered stg_lapd_incidents
+# model — these check the source itself) live as plain .sql files under
+# warehouse/tests/, auto-discovered via dbt_project.yml's test-paths; no
+# declaration needed here.

@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: panel_cell_day
+    description: >
+      The hard grain (docs/01-plan.md:144): 1 row = (h3_cell, date), dense
+      cross join of dim_h3_cell x dim_date with explicit zeros — the panel
+      docs/00-problem-statement.md §2 requires. Sourced from fct_incident
+      (marts-on-marts, already scoped to the usable range and
+      excluded-free). Targets named y_violent/y_property/y_vehicle/y_total
+      to match docs/00-problem-statement.md:65-73 exactly. Last model of
+      Phase 2 — see this model's own comment for the source/ordering/
+      zero-fill decisions and their measurements.
+    columns:
+      - name: h3_cell
+        data_tests:
+          - not_null
+      - name: date
+        data_tests:
+          - not_null
+      - name: y_violent
+        data_tests:
+          - not_null
+      - name: y_property
+        data_tests:
+          - not_null
+      - name: y_vehicle
+        data_tests:
+          - not_null
+      - name: y_total
+        data_tests:
+          - not_null

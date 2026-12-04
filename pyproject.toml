@@ -1,0 +1,164 @@
+[project]
+name = "la-crime-forecast"
+version = "0.1.0"
+description = "Urban crime risk forecasting (v2) — grid x time risk forecasting for LA"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "pyyaml>=6.0",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.8",
+    "pytest>=8.0",
+    "pre-commit>=3.8",
+]
+ingestion = [
+    "requests>=2.31",
+    # pinned exact, not >=: pandera's pandas backend is an optional extra
+    # ([pandas]) discovered mid-implementation, not part of the original
+    # stack list at face value — pinning makes the dependency change
+    # deliberate and visible in the lockfile/commit instead of floating.
+    "pandera[pandas]==0.32.1",
+    # pandas itself: previously only a transitive dependency of
+    # pandera[pandas] (not declared here), but ingestion/bronze.py's
+    # normalize_optional_columns() depends on pandas-version-specific
+    # dtype semantics (the "str" extension dtype introduced in pandas 3.x
+    # behaves differently from the legacy "object" dtype in 2.x — see
+    # tests/test_bronze.py's all-string-invariant test). A minor-version
+    # bump could silently change that behavior with zero visible diff in
+    # pyproject.toml otherwise. Pinned exact to the version in use
+    # (verified via `uv run python -c "import pandas; print(pandas.__version__)"`).
+    "pandas==3.0.5",
+    "duckdb>=1.0",
+    # pyarrow: transitive requirement of pandera's pandas-parquet path, not
+    # an independent addition to the stack — DuckDB itself (already in the
+    # stack) writes parquet via COPY ... TO ... (FORMAT PARQUET).
+    "pyarrow>=16.0",
+]
+dbt = [
+    # dbt-duckdb pulls in dbt-core as a transitive dependency — no separate
+    # "dbt-core" entry needed. First real caller is Phase 2 (docs/01-plan.md);
+    # not installed proactively before that.
+    "dbt-duckdb>=1.9",
+]
+geo = [
+    # h3: first real caller is warehouse/dbt_plugins/h3_udf.py
+    # (int_reporting_triangle's h3_cell mapping, ADR-003 §A1 revision
+    # 2026-07-26). Pinned exact (not >=), matching pandera/pandas above —
+    # v4's API (h3.latlng_to_cell) is not backwards compatible with the
+    # pre-4.0 API (geo_to_h3), so a floating version could silently break
+    # the UDF on a routine `uv sync`.
+    #
+    "h3==4.5.0",
+    # shapely: first real caller is src/models/evaluate/fairness_spatial.py
+    # (Phase 5, ADR-008 §5 — h3-to-tract plurality-area assignment). Not
+    # added proactively before this caller existed despite being named in the stack list since project
+    # start. Pinned >=2.0, not a looser bound: `STRtree.query()`'s return
+    # type is a breaking change between 1.x (list of geometries) and 2.x
+    # (array of integer indices) — fairness_spatial.py's
+    # `assign_h3_to_tract` relies on the 2.x index-array behavior.
+    "shapely>=2.0",
+]
+models = [
+    # scikit-learn: first real caller is B4 (src/models/baselines/
+    # b4_kde_hotspot.py, docs/01-plan.md Phase 4), sklearn.neighbors.
+    # KernelDensity with metric="haversine" — not added proactively before
+    # this caller existed.
+    "scikit-learn>=1.5",
+    # lightgbm: first real caller src/models/train/lgbm_poisson.py (Phase
+    # 5, docs/00-problem-statement.md §7's primary model). CPU build only
+    # (ADR-007 §"Environment του calibration/search run" — local dev
+    # machine, no GPU). >=4.7, not a looser >=4.5: LGBMRegressor.fit's
+    # keyword-only eval_X/eval_y (lgbm_poisson.py's objective()) is a
+    # 4.7.0 addition (the older eval_set=[(X, y)] form is deprecated as of
+    # the same release) — review finding: the original >=4.5 bound was
+    # unverified against the actual API surface this module calls.
+    "lightgbm>=4.7",
+    # optuna: first real caller src/models/train/lgbm_poisson.py's
+    # run_search() — hyperparameter tuning per ADR-007 (docs/decisions/
+    # ADR-007-optuna-search-space.md), the ADR required before this
+    # dependency's actual search code lands.
+    "optuna>=3.6",
+    # statsmodels: first real caller src/models/train/nb_glm.py (Phase 5,
+    # docs/00-problem-statement.md §7's NB GLM reference point). Needs
+    # statsmodels.discrete.discrete_model.NegativeBinomial (MLE-estimated
+    # dispersion, "nb2" parametrization) — present since 0.9; pinned to a
+    # recent floor for the current API surface, not a proactive add.
+    "statsmodels>=0.14",
+]
+orchestration = [
+    # prefect: first real caller flows/pipeline.py (Phase 6, docs/01-plan.md
+    # "Prefect flow: ingest -> dbt build -> features -> (weekly) retrain ->
+    # publish"). Not added proactively before this caller existed despite being named in the stack list since
+    # project start.
+    "prefect>=3.0",
+]
+tracking = [
+    # mlflow-skinny, not mlflow: first real caller src/models/train/
+    # publish.py (Phase 6, ADR-009) — local file backend only
+    # (`conf/orchestration.yml`'s mlflow_tracking_uri), no external
+    # tracking server/Docker. Deferred from Phase 5 despite docs/01-plan.
+    # md:252 naming "MLflow tracking" in that phase's prose intro: Phase
+    # 5's actual acceptance bullets never required it (see ADR-009), and
+    # the registry/tracking setup is real orchestration-layer scope, not
+    # modeling scope.
+    #
+    # Real `uv sync` conflict discovered during implementation: every
+    # `mlflow` release up to and including the current latest (3.9.0)
+    # pins `pandas<3`, incompatible with this project's own
+    # `pandas==3.0.5` exact pin above (ingestion group — structural, tied
+    # to normalize_optional_columns()'s dtype semantics, not negotiable
+    # for this). `mlflow-skinny` (same PyPI publisher, not a different
+    # tool) declares no pandas dependency at all and still ships a fully
+    # functional `mlflow.sklearn` (verified: log_model/load_model
+    # present) — it only excludes the bundled tracking-server UI (`mlflow
+    # ui`/`mlflow server`: Flask/gunicorn/alembic/sqlalchemy), which is
+    # not an acceptance criterion anywhere in docs/01-plan.md. Runs/
+    # models stay fully accessible programmatically (MlflowClient,
+    # mlflow.search_runs) — the only thing skinny drops is the web
+    # dashboard.
+    "mlflow-skinny>=3.0",
+    # skops: mlflow.sklearn.log_model's default serialization format as of
+    # the mlflow version above is "skops" (safe, non-pickle serialization
+    # for sklearn-family models), not "cloudpickle" — discovered as a hard
+    # ModuleNotFoundError during implementation (src/models/train/
+    # publish.py's log_and_register test), not a proactive add. No pandas
+    # dependency, so it does not reintroduce the pandas<3 conflict
+    # mlflow-skinny itself was chosen to avoid.
+    "skops>=0.14",
+]
+app = [
+    # streamlit: docs/01-plan.md Phase 7's app framework.
+    # pydeck (the H3 choropleth in app/pages/1_Risk_Map.py) ships bundled
+    # as streamlit's own dependency — no separate map-library entry needed.
+    "streamlit>=1.38",
+    # shap: not in original closed-stack list, but named
+    # explicitly in docs/01-plan.md Phase 7 ("πρόβλεψη, SHAP για το
+    # επιλεγμένο κελί") — proposed to the reviewer as a stack addition and
+    # approved (Phase 7 planning review, plan-then-code round) before this
+    # entry landed, "Δεν προσθέτουμε εργαλεία εκτός stack...
+    # πρότεινέ το, μην το εγκαταστήσεις" rule. shap.TreeExplainer works
+    # directly on the sklearn LGBMRegressor wrapper fit_final() returns —
+    # no conversion to a native Booster needed.
+    "shap>=0.46",
+]
+
+[tool.uv]
+# `uv sync` alone only installs `dev` by default — every other group must be
+# listed explicitly here, otherwise `make setup && make test` on a clean
+# clone fails with ModuleNotFoundError as soon as a phase's module is
+# imported.
+default-groups = ["dev", "ingestion", "dbt", "geo", "models", "orchestration", "tracking", "app"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["reference"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

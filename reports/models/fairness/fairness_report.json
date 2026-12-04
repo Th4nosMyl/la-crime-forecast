@@ -1,0 +1,284 @@
+{
+  "lowest_risk_bin": "q0",
+  "n_bins": 5,
+  "primary_k_percent": 5.0,
+  "mean_crime_rate_overall": 0.6189285547255357,
+  "min_reference_rate": 0.001,
+  "spatial_assignment_method": "area-weighted fractional (ADR-008 \u00a75, 2026-08-06 revision)",
+  "historical_plurality_weak_majority_threshold": 0.66,
+  "unassigned_cells": [],
+  "acs_cross_tab_by_bin": {
+    "q0": {
+      "n_tracts": 264,
+      "mean": {
+        "median_household_income": 126982.32,
+        "poverty_universe": 3629.21,
+        "poverty_below": 345.92,
+        "total_population": 3665.47,
+        "race_universe": 3665.47,
+        "white_alone_nh": 1513.1,
+        "black_alone_nh": 264.78,
+        "asian_alone_nh": 507.13,
+        "hispanic_or_latino": 1183.08
+      }
+    },
+    "q1": {
+      "n_tracts": 264,
+      "mean": {
+        "median_household_income": 101739.24,
+        "poverty_universe": 3660.42,
+        "poverty_below": 449.41,
+        "total_population": 3763.23,
+        "race_universe": 3763.23,
+        "white_alone_nh": 1198.11,
+        "black_alone_nh": 217.56,
+        "asian_alone_nh": 494.41,
+        "hispanic_or_latino": 1675.38
+      }
+    },
+    "q2": {
+      "n_tracts": 263,
+      "mean": {
+        "median_household_income": 86057.73,
+        "poverty_universe": 3569.39,
+        "poverty_below": 527.12,
+        "total_population": 3621.81,
+        "race_universe": 3621.81,
+        "white_alone_nh": 1066.9,
+        "black_alone_nh": 282.93,
+        "asian_alone_nh": 337.22,
+        "hispanic_or_latino": 1771.59
+      }
+    },
+    "q3": {
+      "n_tracts": 264,
+      "mean": {
+        "median_household_income": 76015.87,
+        "poverty_universe": 3467.41,
+        "poverty_below": 625.77,
+        "total_population": 3500.74,
+        "race_universe": 3500.74,
+        "white_alone_nh": 790.92,
+        "black_alone_nh": 451.42,
+        "asian_alone_nh": 294.41,
+        "hispanic_or_latino": 1819.55
+      }
+    },
+    "q4": {
+      "n_tracts": 264,
+      "mean": {
+        "median_household_income": 58078.42,
+        "poverty_universe": 3192.68,
+        "poverty_below": 811.95,
+        "total_population": 3290.42,
+        "race_universe": 3290.42,
+        "white_alone_nh": 494.29,
+        "black_alone_nh": 342.69,
+        "asian_alone_nh": 490.9,
+        "hispanic_or_latino": 1841.41
+      }
+    }
+  },
+  "metrics_by_k_percent": {
+    "1.0": {
+      "q0": {
+        "n_rows_weighted": 211063.6615607489,
+        "n_flagged_weighted": 0.8291539971423251,
+        "selection_rate": 3.9284545288895014e-06,
+        "historical_crime_rate": 0.06800298772683298,
+        "disparate_impact_ratio": 0.00039284545288895015,
+        "excess_ratio": 0.0035754792034102885,
+        "false_positive_rate": 0.19806651662324765
+      },
+      "q1": {
+        "n_rows_weighted": 132793.73471213272,
+        "n_flagged_weighted": 224.71711825986782,
+        "selection_rate": 0.0016922268113552536,
+        "historical_crime_rate": 0.21968479478992226,
+        "disparate_impact_ratio": 0.16922268113552535,
+        "excess_ratio": 0.4767592111331481,
+        "false_positive_rate": 0.08209778078375789
+      },
+      "q2": {
+        "n_rows_weighted": 91057.59467708769,
+        "n_flagged_weighted": 45.47471167435198,
+        "selection_rate": 0.0004994060279718165,
+        "historical_crime_rate": 0.39881218842853833,
+        "disparate_impact_ratio": 0.04994060279718165,
+        "excess_ratio": 0.07750431408121387,
+        "false_positive_rate": 0.13238785608544956
+      },
+      "q3": {
+        "n_rows_weighted": 65021.07471031817,
+        "n_flagged_weighted": 175.47008502126977,
+        "selection_rate": 0.002698664791423764,
+        "historical_crime_rate": 0.6981479014257848,
+        "disparate_impact_ratio": 0.2698664791423764,
+        "excess_ratio": 0.23924453480895483,
+        "false_positive_rate": 0.05863597355297371
+      },
+      "q4": {
+        "n_rows_weighted": 42804.70789908087,
+        "n_flagged_weighted": 4992.5089310475905,
+        "selection_rate": 0.11663457540273958,
+        "historical_crime_rate": 1.7091611271418383,
+        "disparate_impact_ratio": 11.663457540273958,
+        "excess_ratio": 4.223619882214499,
+        "false_positive_rate": 0.046485212144584266
+      }
+    },
+    "5.0": {
+      "q0": {
+        "n_rows_weighted": 211063.6615607489,
+        "n_flagged_weighted": 85.44735283794509,
+        "selection_rate": 0.0004048416113228065,
+        "historical_crime_rate": 0.06800298772683298,
+        "disparate_impact_ratio": 0.00809683222645613,
+        "excess_ratio": 0.07369324253672789,
+        "false_positive_rate": 0.19341449626551516
+      },
+      "q1": {
+        "n_rows_weighted": 132793.73471213272,
+        "n_flagged_weighted": 576.9049844346266,
+        "selection_rate": 0.00434436899967629,
+        "historical_crime_rate": 0.21968479478992226,
+        "disparate_impact_ratio": 0.08688737999352579,
+        "excess_ratio": 0.24479200107912197,
+        "false_positive_rate": 0.1185119339620823
+      },
+      "q2": {
+        "n_rows_weighted": 91057.59467708769,
+        "n_flagged_weighted": 557.9156590760599,
+        "selection_rate": 0.006127063437756775,
+        "historical_crime_rate": 0.39881218842853833,
+        "disparate_impact_ratio": 0.12254126875513549,
+        "excess_ratio": 0.1901754574344954,
+        "false_positive_rate": 0.22228198252999887
+      },
+      "q3": {
+        "n_rows_weighted": 65021.07471031817,
+        "n_flagged_weighted": 2867.579798668408,
+        "selection_rate": 0.04410231315683487,
+        "historical_crime_rate": 0.6981479014257848,
+        "disparate_impact_ratio": 0.8820462631366973,
+        "excess_ratio": 0.7819598364893015,
+        "false_positive_rate": 0.22663181462907683
+      },
+      "q4": {
+        "n_rows_weighted": 42804.70789908087,
+        "n_flagged_weighted": 23073.152204982493,
+        "selection_rate": 0.5390330488735313,
+        "historical_crime_rate": 1.7091611271418383,
+        "disparate_impact_ratio": 10.780660977470626,
+        "excess_ratio": 3.903937909546282,
+        "false_positive_rate": 0.19369714489036355
+      }
+    },
+    "10.0": {
+      "q0": {
+        "n_rows_weighted": 211063.6615607489,
+        "n_flagged_weighted": 143.66001918734258,
+        "selection_rate": 0.0006806478108312073,
+        "historical_crime_rate": 0.06800298772683298,
+        "disparate_impact_ratio": 0.006806478108312073,
+        "excess_ratio": 0.061949096637798316,
+        "false_positive_rate": 0.25492980408977983
+      },
+      "q1": {
+        "n_rows_weighted": 132793.73471213272,
+        "n_flagged_weighted": 933.4238508076746,
+        "selection_rate": 0.007029125679996349,
+        "historical_crime_rate": 0.21968479478992226,
+        "disparate_impact_ratio": 0.07029125679996348,
+        "excess_ratio": 0.1980349437595151,
+        "false_positive_rate": 0.2183873582328677
+      },
+      "q2": {
+        "n_rows_weighted": 91057.59467708769,
+        "n_flagged_weighted": 2695.72618093316,
+        "selection_rate": 0.02960462760402203,
+        "historical_crime_rate": 0.39881218842853833,
+        "disparate_impact_ratio": 0.2960462760402203,
+        "excess_ratio": 0.4594430638728664,
+        "false_positive_rate": 0.33850577034283524
+      },
+      "q3": {
+        "n_rows_weighted": 65021.07471031817,
+        "n_flagged_weighted": 14621.917088524177,
+        "selection_rate": 0.22487965869016666,
+        "historical_crime_rate": 0.6981479014257848,
+        "disparate_impact_ratio": 2.2487965869016664,
+        "excess_ratio": 1.9936240137086814,
+        "false_positive_rate": 0.35488081867257115
+      },
+      "q4": {
+        "n_rows_weighted": 42804.70789908087,
+        "n_flagged_weighted": 35919.27286054768,
+        "selection_rate": 0.8391430434529132,
+        "historical_crime_rate": 1.7091611271418383,
+        "disparate_impact_ratio": 8.391430434529132,
+        "excess_ratio": 3.038739782017041,
+        "false_positive_rate": 0.2584677054059407
+      }
+    },
+    "20.0": {
+      "q0": {
+        "n_rows_weighted": 211063.6615607489,
+        "n_flagged_weighted": 676.4948594788434,
+        "selection_rate": 0.0032051697316173625,
+        "historical_crime_rate": 0.06800298772683298,
+        "disparate_impact_ratio": 0.016025848658086813,
+        "excess_ratio": 0.14585911119146314,
+        "false_positive_rate": 0.47924315197717954
+      },
+      "q1": {
+        "n_rows_weighted": 132793.73471213272,
+        "n_flagged_weighted": 3675.0516111834477,
+        "selection_rate": 0.02767488706564464,
+        "historical_crime_rate": 0.21968479478992226,
+        "disparate_impact_ratio": 0.1383744353282232,
+        "excess_ratio": 0.3898489622395481,
+        "false_positive_rate": 0.4559158200274242
+      },
+      "q2": {
+        "n_rows_weighted": 91057.59467708769,
+        "n_flagged_weighted": 16935.820312284806,
+        "selection_rate": 0.18599020073331973,
+        "historical_crime_rate": 0.39881218842853833,
+        "disparate_impact_ratio": 0.9299510036665987,
+        "excess_ratio": 1.4432187565101564,
+        "false_positive_rate": 0.49839900082632416
+      },
+      "q3": {
+        "n_rows_weighted": 65021.07471031817,
+        "n_flagged_weighted": 46016.335478024164,
+        "selection_rate": 0.707714163185338,
+        "historical_crime_rate": 0.6981479014257848,
+        "disparate_impact_ratio": 3.5385708159266898,
+        "excess_ratio": 3.1370466292639603,
+        "false_positive_rate": 0.4625761915910561
+      },
+      "q4": {
+        "n_rows_weighted": 42804.70789908087,
+        "n_flagged_weighted": 41323.29773902882,
+        "selection_rate": 0.9653914199450977,
+        "historical_crime_rate": 1.7091611271418383,
+        "disparate_impact_ratio": 4.8269570997254885,
+        "excess_ratio": 1.7479578338241322,
+        "false_positive_rate": 0.28926595451223797
+      }
+    }
+  },
+  "historical_plurality_weak_majority_fraction_by_k_percent": {
+    "1.0": 0.9117647058823529,
+    "5.0": 0.8951612903225806,
+    "10.0": 0.8867924528301887,
+    "20.0": 0.839572192513369
+  },
+  "limitations": {
+    "ecological_correlation_only": "Every number in this report is a tract-level (ACS-vintage) correlation between algorithmic flagging and tract socioeconomic composition. None of it describes, or should be read as describing, an individual person, address, or specific h3 cell's demographic identity \u2014 ACS/tract data is a collective statistic assigned to a geographic area, not to any cell or row in the predictions table.",
+    "no_causal_claim": "Disparate impact ratio and excess ratio describe spatial association, not causation, and are not evidence that the model uses or is aware of demographic data (demographics are never a model input, ADR-008 \u00a7\u0394\u03b5\u03b4\u03bf\u03bc\u03ad\u03bd\u03b1).",
+    "maup": "Census tract boundaries are administrative, not natural \u2014 the tract-level aggregation step (not the underlying h3-cell-level predictions) is subject to the modifiable areal unit problem; a different tract vintage or boundary definition could shift these numbers without any change in the underlying predictions.",
+    "spatial_assignment": "h3-to-tract assignment is area-weighted fractional (ADR-008 \u00a75, 2026-08-06 revision) \u2014 a cell overlapping multiple tracts contributes proportionally to each tract's bin, not entirely to one 'winning' tract. historical_plurality_weak_majority_fraction_by_k_percent is a historical/comparative statistic only (what the earlier plurality-assignment method would have looked like) \u2014 it is not a validity gate on the metrics in this report, since fractional assignment does not discard any boundary-cell information the way plurality assignment did."
+  }
+}

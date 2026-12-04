@@ -1,0 +1,48 @@
+# Phase 4 (Baselines) configuration. See docs/01-plan.md Phase 4,
+# docs/00-problem-statement.md §5-6-8, ADR-003 (COVID ablation),
+# ADR-006 (cold-start exclusion).
+
+# Fixed split (docs/00-problem-statement.md §5, ADR-003). Same literal
+# dates as conf/features.yml's static_train_window_start/end — two
+# independent encodings of the same ADR-003 boundary, no shared mechanism
+# between the dbt/Python-features side and this Phase 4/5 side (same
+# situation conf/features.yml's own comment documents for its copy).
+train_start: "2020-01-01"
+train_end: "2022-12-31"
+test_start: "2023-01-01"
+test_end: "2023-12-31"
+
+# Rolling-origin backtest: 12 monthly expanding-window folds inside this
+# year (docs/00-problem-statement.md §5). Fold k evaluates month k of this
+# year; train_end is the last day of the month before eval starts.
+# train_start is fixed across folds — only train_end grows (expanding
+# window, not sliding).
+backtest_year: 2023
+
+# Hit-rate@k%/PAI/PEI k values (docs/00-problem-statement.md §8).
+hit_rate_k_percents: [1, 5, 10, 20]
+
+# Calibration plot deciles (docs/00-problem-statement.md §8: "ανά decile").
+calibration_deciles: 10
+
+# B4 KDE hotspot (docs/00-problem-statement.md §6).
+kde:
+  window_days: 90
+  # Bandwidth selection *method* only — the bandwidth value itself is
+  # data-derived fresh per fold (Scott's rule, n^(-1/6)*sigma over the
+  # haversine-radian incident cloud of that fold's fitting window), never
+  # a fixed or cross-validated number (round 18, blocking
+  # #3: "conf/baselines.yml κρατά μόνο τη μέθοδο, όχι τιμή" — anchoring a
+  # method name here, not a magic constant). See
+  # src/models/baselines/b4_kde_hotspot.py for the exact formula.
+  bandwidth_method: "scott"
+
+# COVID-19 ablation (ADR-003, binding for Phase 4, docs/01-plan.md Phase
+# 4): B1-B3 run twice, both evaluated on the same 2023 backtest —
+# with_2020 (full train window) vs without_2020 (train starts in 2021,
+# the stay-at-home-order year excluded). train_end for both variants is
+# whatever the fold under evaluation already uses (conf's train_end
+# above / the fold's expanding train_end) — only the start differs.
+covid_ablation:
+  with_2020_start: "2020-01-01"
+  without_2020_start: "2021-01-01"

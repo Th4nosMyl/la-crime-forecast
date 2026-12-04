@@ -1,0 +1,149 @@
+{
+  "_meta": {
+    "source": "https://data.lacity.org/api/views/2nrs-mtv8.json",
+    "retrieved_at": "2026-07-24",
+    "purpose": "Regression fixture for ingestion/schema.py RAW_API_COLUMNS. If Socrata adds/removes/reorders a column, or changes a dataTypeName to a non-scalar type (point/location), this fixture goes stale and tests/test_schema.py should be re-verified against a fresh live pull before being updated."
+  },
+  "columns": [
+    {
+      "fieldName": "dr_no",
+      "dataTypeName": "text",
+      "name": "DR_NO"
+    },
+    {
+      "fieldName": "date_rptd",
+      "dataTypeName": "calendar_date",
+      "name": "Date Rptd"
+    },
+    {
+      "fieldName": "date_occ",
+      "dataTypeName": "calendar_date",
+      "name": "DATE OCC"
+    },
+    {
+      "fieldName": "time_occ",
+      "dataTypeName": "text",
+      "name": "TIME OCC"
+    },
+    {
+      "fieldName": "area",
+      "dataTypeName": "text",
+      "name": "AREA"
+    },
+    {
+      "fieldName": "area_name",
+      "dataTypeName": "text",
+      "name": "AREA NAME"
+    },
+    {
+      "fieldName": "rpt_dist_no",
+      "dataTypeName": "text",
+      "name": "Rpt Dist No"
+    },
+    {
+      "fieldName": "part_1_2",
+      "dataTypeName": "number",
+      "name": "Part 1-2"
+    },
+    {
+      "fieldName": "crm_cd",
+      "dataTypeName": "text",
+      "name": "Crm Cd"
+    },
+    {
+      "fieldName": "crm_cd_desc",
+      "dataTypeName": "text",
+      "name": "Crm Cd Desc"
+    },
+    {
+      "fieldName": "mocodes",
+      "dataTypeName": "text",
+      "name": "Mocodes"
+    },
+    {
+      "fieldName": "vict_age",
+      "dataTypeName": "text",
+      "name": "Vict Age"
+    },
+    {
+      "fieldName": "vict_sex",
+      "dataTypeName": "text",
+      "name": "Vict Sex"
+    },
+    {
+      "fieldName": "vict_descent",
+      "dataTypeName": "text",
+      "name": "Vict Descent"
+    },
+    {
+      "fieldName": "premis_cd",
+      "dataTypeName": "number",
+      "name": "Premis Cd"
+    },
+    {
+      "fieldName": "premis_desc",
+      "dataTypeName": "text",
+      "name": "Premis Desc"
+    },
+    {
+      "fieldName": "weapon_used_cd",
+      "dataTypeName": "text",
+      "name": "Weapon Used Cd"
+    },
+    {
+      "fieldName": "weapon_desc",
+      "dataTypeName": "text",
+      "name": "Weapon Desc"
+    },
+    {
+      "fieldName": "status",
+      "dataTypeName": "text",
+      "name": "Status"
+    },
+    {
+      "fieldName": "status_desc",
+      "dataTypeName": "text",
+      "name": "Status Desc"
+    },
+    {
+      "fieldName": "crm_cd_1",
+      "dataTypeName": "text",
+      "name": "Crm Cd 1"
+    },
+    {
+      "fieldName": "crm_cd_2",
+      "dataTypeName": "text",
+      "name": "Crm Cd 2"
+    },
+    {
+      "fieldName": "crm_cd_3",
+      "dataTypeName": "text",
+      "name": "Crm Cd 3"
+    },
+    {
+      "fieldName": "crm_cd_4",
+      "dataTypeName": "text",
+      "name": "Crm Cd 4"
+    },
+    {
+      "fieldName": "location",
+      "dataTypeName": "text",
+      "name": "LOCATION"
+    },
+    {
+      "fieldName": "cross_street",
+      "dataTypeName": "text",
+      "name": "Cross Street"
+    },
+    {
+      "fieldName": "lat",
+      "dataTypeName": "number",
+      "name": "LAT"
+    },
+    {
+      "fieldName": "lon",
+      "dataTypeName": "number",
+      "name": "LON"
+    }
+  ]
+}

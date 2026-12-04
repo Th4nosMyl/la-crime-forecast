@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: int_reporting_triangle
+    description: >
+      Reporting triangle (ADR-003 §A1, revised 2026-07-26). Grain:
+      (h3_cell, date_occ, date_rptd, category, n) — the single as-of source
+      for every lag/rolling/k-ring feature in Phase 3, across all four
+      targets (y_total via no category filter, or y_violent/y_property/
+      y_vehicle via a category filter, same mechanism). excluded-category
+      incidents are structurally dropped (INNER JOIN), mirroring
+      fct_incident's planned exclusion, so y_total = y_violent + y_property
+      + y_vehicle holds for every as-of view built on top.
+    columns:
+      - name: h3_cell
+        description: H3 resolution-8 cell (docs/00-problem-statement.md §2).
+        data_tests:
+          - not_null
+      - name: date_occ
+        data_tests:
+          - not_null
+      - name: date_rptd
+        data_tests:
+          - not_null
+      - name: category
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["violent", "property", "vehicle"]
+      - name: n
+        data_tests:
+          - not_null

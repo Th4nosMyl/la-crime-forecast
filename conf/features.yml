@@ -1,0 +1,56 @@
+# Phase 3 (Feature engineering) configuration. See docs/01-plan.md, Phase 3,
+# and docs/decisions/ADR-003-reporting-delay-and-ingestion.md §A1.
+
+# Lag offsets, in days, for the target lag features (docs/00-problem-statement.md
+# §4: "y[t-1], y[t-6], y[t-7], y[t-13], y[t-14], y[t-28], y[t-364]" — y[t]
+# itself is the target, not a feature, confirmed in Phase 3 planning review
+# round 16; the smallest lag column is lag_1).
+lag_offsets_days: [1, 6, 7, 13, 14, 28, 364]
+
+# Rolling windows, in days, for mean/std/max (docs/00-problem-statement.md
+# §4: "mean/std/max over 7, 28, 91 days"). All shifted by 1 / closed='left'
+# by construction: the as-of join in rolling.py restricts date_occ to
+# [t - window, t - 1], never including t itself.
+rolling_windows_days: [7, 28, 91]
+
+# Window for the "counts of non-zero days" rolling feature
+# (docs/00-problem-statement.md §4: "counts of non-zero days over 28") — a
+# single named feature, not one per rolling_windows_days entry.
+rolling_nonzero_window_days: 28
+
+# H3 grid-distance values for the k-ring spatial features
+# (docs/00-problem-statement.md §4: "k-ring 1 (6 γείτονες) και k-ring 2").
+# Hollow ring (h3.grid_ring), not cumulative disk (h3.grid_disk) — decided
+# in Phase 3 planning review round 16: kring_2 sums exactly the 12 cells at
+# grid distance 2, excluding the 6 kring_1 cells, so the two features never
+# double-count the same neighbor. See src/features/kring.py for the
+# verified h3==4.5.0 ring sizes (grid_ring(c,1)=6, grid_ring(c,2)=12).
+kring_k_values: [1, 2]
+
+# Fourier term periods, in days (docs/00-problem-statement.md §4:
+# "Fourier terms για περιόδους 7 και 365.25"). 365.25, not 365, to account
+# for leap years across the 2020-2023 usable range (2020 is a leap year).
+fourier_periods:
+  weekly: 7
+  annual: 365.25
+
+# Harmonics per period (docs/00-problem-statement.md §4: "2-3 harmonics
+# έκαστη"). 3 chosen for both — mid-range of the spec's stated 2-3, no
+# caller-specific reason to differ between weekly and annual.
+fourier_harmonics:
+  weekly: 3
+  annual: 3
+
+# Train window for static cell features (long-run base rate, category
+# entropy — docs/00-problem-statement.md §4: "υπολογισμένα μόνο σε train
+# window"). Same two literal dates as
+# warehouse/models/marts/dim_h3_cell.sql's grid membership CTE — that
+# model's own comment cross-references this file, and vice versa. Two
+# independent encodings of the same ADR-003 §A5 boundary (one dbt SQL
+# literal, one Python-facing YAML value) because they live in different
+# systems with no shared mechanism between them; if the train window is
+# ever revised (ADR-003's own "Επανεξέταση αν:" trigger), both must be
+# updated together — there is no single source that would catch a
+# one-sided edit.
+static_train_window_start: "2020-01-01"
+static_train_window_end: "2022-12-31"

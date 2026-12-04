@@ -1,0 +1,23 @@
+artifact_path: /home/th4nosmyl/Projects/la-crime-forecast/mlruns/1/models/m-4a364bc46eef4640881cb28790e547a5/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.11.15
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.9.0
+    skops_trusted_types: null
+mlflow_version: 3.15.1
+model_id: m-4a364bc46eef4640881cb28790e547a5
+model_size_bytes: 6543
+model_uuid: m-4a364bc46eef4640881cb28790e547a5
+prompts: null
+run_id: 80daa8e9dedc4a10b0a7cac67c16786d
+utc_time_created: '2026-08-06 12:14:40.157924'

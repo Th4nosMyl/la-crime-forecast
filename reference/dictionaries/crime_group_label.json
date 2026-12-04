@@ -1,0 +1,19 @@
+{
+    "Arson": 0,
+    "Assault": 1,
+    "Assault/Threat": 2,
+    "Burglary": 3,
+    "Child Crime": 4,
+    "Fraud": 5,
+    "Homicide": 6,
+    "Kidnapping": 7,
+    "Misc": 8,
+    "Public Disturbance": 9,
+    "Robbery": 10,
+    "Sex Crime": 11,
+    "Theft": 12,
+    "Traffic": 13,
+    "Vandalism": 14,
+    "Vehicle Theft": 15,
+    "Weapon Offense": 16
+}

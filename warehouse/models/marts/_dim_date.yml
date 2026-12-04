@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: >
+      The calendar dimension — one row per day in the usable range
+      (2020-01-01..2023-12-31, ADR-003's cutoff), the other side of
+      panel_cell_day's cross join with dim_h3_cell (docs/01-plan.md:142,
+      157). Calendar + holiday facts only — no Fourier terms (that's
+      Phase 3, src/features/). See this model's own comment for the
+      is_us_holiday source (hardcoded, not a new package dependency) and
+      its revision trigger if the usable range ever changes.
+    columns:
+      - name: date
+        description: Calendar day, PK.
+        data_tests:
+          - not_null
+          - unique
+      - name: day_of_week
+        description: ISO 8601 weekday, 1=Monday .. 7=Sunday (DuckDB isodow()).
+        data_tests:
+          - not_null
+      - name: month
+        data_tests:
+          - not_null
+      - name: day_of_year
+        data_tests:
+          - not_null
+      - name: is_weekend
+        data_tests:
+          - not_null
+      - name: is_us_holiday
+        data_tests:
+          - not_null

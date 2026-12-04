@@ -1,0 +1,58 @@
+{
+  "batch_id": "92ee3191-75f1-4917-ac04-a9480cf1b8f5",
+  "checked_at_utc": "2026-07-24T23:28:22.313168+00:00",
+  "reference_csv": "reference/source/Crime-Data-LAPD.csv",
+  "reference_csv_vintage": "2025-01-17",
+  "threshold_pct": 1.0,
+  "alarm_pct": 5.0,
+  "unmapped_threshold_pct": 1.0,
+  "total": {
+    "api": 1004894,
+    "csv": 1004847,
+    "deviation_pct": 0.004677328986402905,
+    "within_threshold": true,
+    "within_alarm": true
+  },
+  "by_category": {
+    "violent": {
+      "api": 303619,
+      "csv": 303598,
+      "deviation_pct": 0.0069170416142398826,
+      "within_threshold": true,
+      "within_alarm": true
+    },
+    "property": {
+      "api": 294116,
+      "csv": 294097,
+      "deviation_pct": 0.006460453523837373,
+      "within_threshold": true,
+      "within_alarm": true
+    },
+    "vehicle": {
+      "api": 265499,
+      "csv": 265496,
+      "deviation_pct": 0.0011299605267122668,
+      "within_threshold": true,
+      "within_alarm": true
+    },
+    "excluded": {
+      "api": 141660,
+      "csv": 141656,
+      "deviation_pct": 0.002823742022928785,
+      "within_threshold": true,
+      "within_alarm": true
+    }
+  },
+  "unmapped": {
+    "api_pct": 0.0,
+    "csv_pct": 0.0,
+    "within_threshold": true
+  },
+  "max_date_rptd": {
+    "api": "2025-03-28",
+    "csv": "2025-01-17",
+    "note": "informational only \u2014 does not affect gate_passed/severity. A later API value than CSV would indicate LAPD is still logging late-reported incidents (ADR-003 \u00a7A1)."
+  },
+  "gate_passed": true,
+  "severity": "pass"
+}

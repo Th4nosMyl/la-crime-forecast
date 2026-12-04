@@ -1,0 +1,22 @@
+# Global settings shared across phases. Phase-specific config (dbt vars,
+# model hyperparameters, etc.) goes in its own conf/*.yml file when a caller
+# for it exists — not here.
+random_seed: 42
+log_level: "INFO"
+# Single DuckDB file — the container for every dbt staging/intermediate/
+# marts model (views + tables alike). No separate silver/gold parquet
+# trees exist; see Ροή δεδομένων / Δομή repository.
+warehouse_path: "data/warehouse.duckdb"
+
+# DuckDB's own memory_limit pragma, applied to every connection opened via
+# src/common/io.py's open_warehouse_connection(). Defense-in-depth after two
+# repeated OOM crashes during `python -m src.features.build` on the real
+# warehouse (round 17): without this, DuckDB's buffer manager
+# can grow until the OS OOM-killer picks a process at random. With it,
+# exceeding the limit raises a catchable duckdb.OutOfMemoryException instead.
+# 4GB chosen from round-17 diagnostics: isolated single-category lag/rolling
+# calls on the real warehouse peaked at 3.3-4.2GB; this is a safety net, not
+# a tuned optimum. Only covers DuckDB-side memory — pandas-side accumulation
+# (build.py's category loop, kring.py's join) is addressed separately by the
+# write-through design in build.py/kring.py, not by this pragma.
+duckdb_memory_limit: "4GB"

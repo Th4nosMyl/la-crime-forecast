@@ -1,0 +1,40 @@
+# Phase 5 (Models) configuration. See docs/01-plan.md Phase 5,
+# docs/decisions/ADR-007-optuna-search-space.md.
+
+# ADR-007 §"Αριθμός trials" (revised after the first real calibration
+# run, §"Αναθεώρηση μετά το πρώτο πραγματικό calibration run"): fixed at
+# the floor, 30 — not computed from a budget formula. Below this floor a
+# TPE search over ~8 hyperparameters is effectively random sampling, not
+# a useful surrogate-model search.
+optuna_n_trials: 30
+optuna_n_trials_floor: 30
+optuna_n_trials_ceiling: 80
+
+# Measured, not guessed (ADR-007 §"Αναθεώρηση"): real calibration run on
+# data/warehouse.duckdb, 2026-08-04, local dev machine, CPU, category=total,
+# src.models.train.lgbm_poisson.calibrate_single_fit_seconds().
+# single_fit_seconds (one plain fit, full train window, no CV): ~54-59s.
+# n_inner_folds (lgbm_poisson._INNER_CV_MONTH_RANGE, 2022-05..2022-12): 8.
+# cost_per_trial_seconds (8 * single_fit_seconds): ~435s (~7.25 min).
+# Total search wall-clock at optuna_n_trials=30: ~3.6 hours, lower bound
+# (calibration excludes early-stopping overhead that the real objective()
+# incurs). Accepted as a background/overnight job — not part of CI, run
+# only when the search space (ADR-007 §"Search space") changes materially.
+optuna_target_budget_seconds: 18000
+
+# NB GLM training subsample size (2026-08-05 real-data OOM incident —
+# see src/models/evaluate/model_backtest.py's run_model_backtest_isolated
+# docstring for the full incident, src/models/train/nb_glm.py's fit_nb_glm
+# for the evidence). statsmodels' NegativeBinomial MLE on the full
+# ~1.59M-row largest outer-backtest training window (fold 12) was
+# OOM-killed within ~13s even at a 13GB cap. Calibrated directly on
+# data/warehouse.duckdb, 2026-08-05: two independent random samples of
+# n=200,000 gave near-identical predictions/deviance (correlation 0.988,
+# deviance 0.7324 vs 0.7325) despite unstable individual coefficients
+# (multicollinearity among the correlated lag/roll/k-ring feature family,
+# not a sample-size problem — see fit_nb_glm's docstring). random_state
+# is conf/base.yml's random_seed (loaded by the caller, not duplicated
+# here) — same seed source as every other seeded randomness in this
+# project. Applies only when a fold's training window exceeds this size
+# (a no-op for smaller folds/tests).
+nb_glm_sample_size: 200000

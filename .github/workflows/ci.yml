@@ -1,0 +1,33 @@
+# Phase 6 (docs/01-plan.md, ADR-009): lint + test on PR only. No deploy
+# step — explicitly out of scope (docs/01-plan.md's Phase 0 "Εκτός scope"
+# list: "CI/CD deployment (lint+test σε PR μόνο, και αυτό στη Φάση 6)").
+# No real network/DB/dbt/MLflow run here either — the whole suite (tests/)
+# is synthetic-fixture/mocked by convention, same guarantee that lets this
+# job run on a clean checkout with no data/ directory at all.
+name: CI
+
+on:
+  pull_request:
+    branches: [master]
+
+jobs:
+  lint-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Lint
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+
+      - name: Test
+        run: uv run pytest -q
